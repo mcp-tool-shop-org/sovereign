@@ -1,16 +1,14 @@
 # sovereign: how it works
 
-Mapped at 2026-12-05 from commit 5afd080 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 2ebabc0 by Atlas 1.28.0.
 
 ## What this is
 
 8 parts, mostly JavaScript (52 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.
 
-## What changed since 2026-11-11 (718b014)
+## What changed since 2026-12-05 (5afd080)
 
-- Deploy GitHub Pages's push trigger now also names `**/*.md`, `.gitignore` and `LICENSE`.
-- Release now also starts by hand.
-- 5 files changed content, across 3 parts.
+Nothing structural changed since 2026-12-05; 1 file changed content.
 
 ## What comes in
 
