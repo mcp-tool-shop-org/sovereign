@@ -1,20 +1,22 @@
 # sovereign: how it works
 
-Mapped at 2026-11-11 from commit 718b014 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 5afd080 by Atlas 1.26.0.
 
 ## What this is
 
 8 parts, mostly JavaScript (52 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.
 
-## What changed since 2026-09-30 (d5f96a1)
+## What changed since 2026-11-11 (718b014)
 
-Nothing structural changed since 2026-09-30; 2 files changed content.
+- Deploy GitHub Pages's push trigger now also names `**/*.md`, `.gitignore` and `LICENSE`.
+- Release now also starts by hand.
+- 5 files changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main touching 8 paths; on a push to main touching 8 paths; or by hand. Runs bin/sovereign.js, test/determinism.test.mjs, test/playability.test.mjs and 1 more.
-2. **Release.** When a tag matching `v*` is pushed. Runs test/determinism.test.mjs, test/playability.test.mjs and test/smoke.test.mjs.
-3. **Deploy GitHub Pages.** On a push to main; or by hand. Runs site/astro.config.mjs and site/src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/determinism.test.mjs, test/playability.test.mjs and test/smoke.test.mjs.
+3. **Deploy GitHub Pages.** On a push to main except when only **/*.md, .gitignore or LICENSE change; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **@mcptoolshop/sovereign** (the package people import). Loads bin/sovereign.js.
 5. **sovereign** (a command people run). Runs bin/sovereign.js.
 
@@ -48,7 +50,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -84,6 +86,6 @@ Start at bin/sovereign.js to follow one run of sovereign end to end. This path f
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 1 read goes to a path its caller passes, not to this repository.
 - 1 command is built at run time and not followed.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

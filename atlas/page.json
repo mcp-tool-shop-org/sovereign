@@ -37,30 +37,44 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 2,
+      "changed": 5,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Deploy GitHub Pages's push trigger now also names `**/*.md`, `.gitignore` and `LICENSE`.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-09-30; 2 files changed content.",
+        "sentence": "5 files changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d5f96a1de906ab7c234ca25c06c2fc562a56cd16",
-      "generatedAt": "2026-09-30T22:04:18.575Z"
+      "commit": "718b01451c2e604815c4deb1be62f010ca2270f9",
+      "generatedAt": "2026-11-11T22:42:19.460Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "718b01451c2e604815c4deb1be62f010ca2270f9",
+  "commit": "5afd080e171d05e2e3adec4c669b05a6925d990c",
   "defaultBranch": "main",
   "derived": "8 parts, mostly JavaScript (52 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.",
   "doors": [
@@ -142,7 +156,8 @@
       ],
       "stages": [],
       "triggers": [
-        "when a tag matching `v*` is pushed"
+        "when a tag matching `v*` is pushed",
+        "or by hand"
       ]
     },
     {
@@ -172,7 +187,7 @@
       ],
       "stages": [],
       "triggers": [
-        "on a push to main",
+        "on a push to main except when only **/*.md, .gitignore or LICENSE change",
         "or by hand"
       ],
       "untracked": "site/dist, which is not tracked"
@@ -242,13 +257,13 @@
   ],
   "engine": "1.26.0",
   "generated": [],
-  "generatedAt": "2026-11-11T22:42:19.460Z",
+  "generatedAt": "2026-12-05T18:44:35.938Z",
   "limits": [
     "10 writes and 9 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "1 read goes to a path its caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {

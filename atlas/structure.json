@@ -13,15 +13,15 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "55611a3496a9cbb951458ef1a30b10e3aee29f9fc7ff7ba3f6550e032a402a6c",
+          "hash": "ba575c1fdd43f52d77f2cb9adf0223ccb676d2d5f985f7d5fa81e2df1a75b0b1",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "c61915127216d1c0dea023f25942971caf1cea8c43ff3d156c040aff7cc14cf6",
+          "hash": "e18c7b87cc36e91c4077576ff307a47f343fcdd4a4cdc1d1c5a7ae71c6b2858f",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "9451d7e995c7e285a9ac14f71168e6fcfb5bed6105cd068d4510d0c11fe85d62",
+          "hash": "518e128047ae208144d5875885329ac421f3478541e6353a5e4c8844690c6105",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -476,7 +476,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "256512930404982b3248742f625624eb394af19b1334c0b974ba9c7b16c3e6c5",
+          "hash": "b466220cfd54cc7f426703ce81d32881c2991a18b0239e67423e8c818c0eb555",
           "path": "package-lock.json"
         },
         {
@@ -512,7 +512,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "bd15e57c9afd80af4ea9fdcdfffe4951583c50219e3877d6c634e49700536f2c",
+          "hash": "b7affd04f167102b8ad8edaf072375feced84a7f5b18ce8e9bcebe78a63ab581",
           "path": "site/package-lock.json"
         },
         {
@@ -1433,7 +1433,12 @@
           "branches": [
             "main"
           ],
-          "event": "push"
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md",
+            ".gitignore",
+            "LICENSE"
+          ]
         },
         {
           "event": "workflow_dispatch"
@@ -1652,6 +1657,9 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -1756,7 +1764,7 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "718b01451c2e604815c4deb1be62f010ca2270f9",
+    "commit": "5afd080e171d05e2e3adec4c669b05a6925d990c",
     "tracked": 160
   },
   "landings": [
