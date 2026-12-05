@@ -37,44 +37,32 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 5,
+      "assigned": 0,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
-      "removed": 0
+      "parts": 1,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Deploy GitHub Pages's push trigger now also names `**/*.md`, `.gitignore` and `LICENSE`.",
-        "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also starts by hand.",
-        "subjects": [
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "5 files changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2026-12-05; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "718b01451c2e604815c4deb1be62f010ca2270f9",
-      "generatedAt": "2026-11-11T22:42:19.460Z"
+      "commit": "5afd080e171d05e2e3adec4c669b05a6925d990c",
+      "generatedAt": "2026-12-05T18:44:35.938Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5afd080e171d05e2e3adec4c669b05a6925d990c",
+  "commit": "2ebabc0aca75eecc800cee653aad05851ad3785a",
   "defaultBranch": "main",
   "derived": "8 parts, mostly JavaScript (52 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.",
   "doors": [
@@ -255,9 +243,9 @@
       "to": "tools"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:44:35.938Z",
+  "generatedAt": "2026-12-05T19:37:08.932Z",
   "limits": [
     "10 writes and 9 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
