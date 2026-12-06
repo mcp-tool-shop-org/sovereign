@@ -26,6 +26,12 @@ updates:
       all-npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # jsdom >= 30 drops Node 20 support (its engines require Node 22+), but CI
+      # still tests on Node 20 and the package keeps engines.node ">=18". Hold
+      # jsdom on the 29.x line; revisit when the Node 20 floor is raised.
+      - dependency-name: "jsdom"
+        versions: [">= 30.0.0"]
     commit-message:
       prefix: "deps"
     labels:
