@@ -9435,7 +9435,7 @@ function hasAutosave() { try { return !!localStorage.getItem(AUTOSAVE_KEY); } ca
 function showResumePill() {
   if (!hasAutosave()) return;
   let parsed; try { parsed = JSON.parse(localStorage.getItem(AUTOSAVE_KEY)); } catch (e) { return; }
-  if (!parsed || parsed.version !== SAVE_VERSION) return;
+  if (!parsed || typeof parsed !== 'object' || parsed.version !== SAVE_VERSION || !Array.isArray(parsed.decisionLog)) return;
   const last = parsed.decisionLog[parsed.decisionLog.length - 1];
   const lapStr = last ? ' · lap ' + last.lap + ' turn ' + last.turn : '';
   document.getElementById('resumeLbl').textContent = 'Autosave · seed ' + parsed.seed + lapStr + ' · ' + parsed.decisionLog.length + ' actions';
@@ -9497,8 +9497,47 @@ function loadFromPayload(payload) {
     }
     return false;
   }
-  if (typeof payload.seed !== 'number') { showIoPill('Load failed · invalid seed', true); return false; }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) { showIoPill('Load failed · invalid payload', true); return false; }
+  if (typeof payload.seed !== 'number' || !Number.isFinite(payload.seed)) { showIoPill('Load failed · invalid seed', true); return false; }
   if (!Array.isArray(payload.decisionLog)) { showIoPill('Load failed · invalid decisionLog', true); return false; }
+  if (payload.finalState != null && (typeof payload.finalState !== 'object' || Array.isArray(payload.finalState) || typeof payload.finalState.hash !== 'string')) {
+    showIoPill('Load failed · invalid finalState record', true);
+    return false;
+  }
+  if (Array.isArray(payload.roster)) {
+    for (let rIdx = 0; rIdx < payload.roster.length; rIdx++) {
+      const r = payload.roster[rIdx];
+      if (r != null && (typeof r !== 'object' || Array.isArray(r))) {
+        showIoPill('Load failed · invalid roster entry', true);
+        return false;
+      }
+      if (r && r.profile !== undefined && (typeof r.profile !== 'string' || (r.profile !== 'human' && !Object.hasOwn(PROFILES, r.profile)))) {
+        showIoPill('Load failed · invalid roster profile', true);
+        return false;
+      }
+    }
+  }
+  for (let idx = 0; idx < payload.decisionLog.length; idx++) {
+    const e = payload.decisionLog[idx];
+    if (!e || typeof e !== 'object' || Array.isArray(e) || typeof e.action !== 'string' || !e.action) {
+      showIoPill('Load failed · invalid action entry at ' + idx, true);
+      return false;
+    }
+    if (e.params != null && (typeof e.params !== 'object' || Array.isArray(e.params))) {
+      showIoPill('Load failed · invalid action params at ' + idx, true);
+      return false;
+    }
+  }
+  const prevState = STATE;
+  const prevDecisionLog = DECISION_LOG;
+  const prevTurnSnapshots = TURN_SNAPSHOTS;
+  const prevNarrationLog = NARRATION_LOG;
+  const restoreOnFailure = () => {
+    STATE = prevState;
+    DECISION_LOG = prevDecisionLog;
+    TURN_SNAPSHOTS = prevTurnSnapshots;
+    NARRATION_LOG = prevNarrationLog;
+  };
   /* Reconstruct */
   STATE = initialState(payload.seed);
   /* Replay fidelity (REPLAY-001): restore the saved roster BEFORE replaying.
@@ -9513,10 +9552,10 @@ function loadFromPayload(payload) {
     payload.roster.forEach((r, idx) => {
       const p = STATE.players[idx];
       if (!p || !r) return;
-      if (r.profile) p.profile = r.profile;
-      if (r.name) p.name = r.name;
-      if (r.role) p.role = r.role;
-      if (r.glyph) p.glyph = r.glyph;
+      if (typeof r.profile === 'string' && (r.profile === 'human' || Object.hasOwn(PROFILES, r.profile))) p.profile = r.profile;
+      if (typeof r.name === 'string' && r.name) p.name = r.name;
+      if (typeof r.role === 'string' && r.role) p.role = r.role;
+      if (typeof r.glyph === 'string' && r.glyph) p.glyph = r.glyph;
     });
   } else {
     applyPlayerCustom();
@@ -9529,13 +9568,21 @@ function loadFromPayload(payload) {
   try {
     for (; i < payload.decisionLog.length; i++) {
       const e = payload.decisionLog[i];
-      const action = { type: e.action, ...(e.params || {}) };
-      DECISION_LOG.push({ playerIdx: STATE.activePlayerIndex, action: action.type, params: e.params || {}, turn: STATE.turnIndex, lap: STATE.lap });
+      const safeParams = {};
+      if (e.params) {
+        for (const k of Object.keys(e.params)) {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype' || k === 'type') continue;
+          safeParams[k] = e.params[k];
+        }
+      }
+      const action = { ...safeParams, type: e.action };
+      DECISION_LOG.push({ playerIdx: STATE.activePlayerIndex, action: action.type, params: safeParams, turn: STATE.turnIndex, lap: STATE.lap });
       STATE = reduce(STATE, action);
       detectNarration();
       if (action.type === 'END_TURN' || action.type === 'END_GAME') captureSnapshot();
     }
   } catch (err) {
+    restoreOnFailure();
     showIoPill('Load failed · reducer error at action ' + i, true);
     return false;
   }
@@ -9544,6 +9591,7 @@ function loadFromPayload(payload) {
   if (payload.finalState) {
     const liveHash = snapshotHash(STATE);
     if (liveHash !== payload.finalState.hash) {
+      restoreOnFailure();
       showIoPill('Load failed · integrity divergence at end of replay', true);
       return false;
     }

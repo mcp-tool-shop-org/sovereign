@@ -9,20 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "337227b404dcf50ffad7674b6d0aabc4c371b50dab90a0bd5f26db2f67fb9006",
+          "hash": "076532157de6df5aff6bb3e3dcfb04f20039d9bd7ed570b03ebf1b934cc83dc6",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "631773f2bb3fd1e6aaa9c3867ecfa19452641c297dcd2d957c970c4ed856d167",
+          "hash": "be07b68aa6c82228da765b4ea693215c88f1fc319d8a626b1d04da111cb0f02a",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "e18c7b87cc36e91c4077576ff307a47f343fcdd4a4cdc1d1c5a7ae71c6b2858f",
+          "hash": "73927fdd220abc12388c197507f27892e0434ddc6d9e24abba197ae7cf64fb20",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "518e128047ae208144d5875885329ac421f3478541e6353a5e4c8844690c6105",
+          "hash": "10911e009ad857f88a4b79819ee4860ed7ac478b7df6286cc1b527a8aa66f139",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "add241770795c3c48380f322f6938d3985e0a98e5cad8640c6c6c18e99cf97dc",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -46,21 +50,31 @@
       "externals": 0,
       "files": [
         {
+          "exports": [
+            "parseCliArgs"
+          ],
+          "hash": "82c3886eca0fa1caf7e43856b474e996004dbd2c09a9b1db58af3af910e8b63f",
+          "path": "bin/cli-args.js"
+        },
+        {
           "entry": "fail",
           "entryRule": 1,
           "failurePaths": [
             {
               "in": "readVersion",
               "kind": "catch",
-              "line": 62
+              "line": 63
             },
             {
               "in": "openInBrowser",
               "kind": "catch",
-              "line": 114
+              "line": 115
             }
           ],
-          "hash": "e4d2df3e91d20c65b41da58b19af15f96249afbf038b19057060ec2a1e0bd6ab",
+          "hash": "c67b0d43b6db9ab58e026159b6ef653991c5dd7f0cf963d040ad5087a0a6f8d9",
+          "importsFiles": [
+            "bin/cli-args.js"
+          ],
           "path": "bin/sovereign.js",
           "sequences": []
         }
@@ -85,8 +99,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 1,
-      "testedThroughSpawn": true,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -389,7 +402,7 @@
           "path": "release/digital-mode/README.txt"
         },
         {
-          "hash": "467738174029c38fa7e27dc4a035fd3f4ed8ac166ae54cd59e9dfed4dac379ed",
+          "hash": "9c95217da03e2af3501acd4d5882a7fbb60d754bce4f373c77a46072e3712d14",
           "path": "release/digital-mode/sovereign-solo.html"
         },
         {
@@ -424,6 +437,10 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "4b17d4011269fccc93a56c64469fa2765fe9eabb5d8a477c1ef814a77f4cf22e",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
@@ -448,7 +465,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "3716e0616ba8459a2414bb7bed603ca4250ac6f73d406f3b2ae5244be2571f72",
+          "hash": "78410acef5000c12e8b7fcf34eafef938854fd9b3e06ea39eccf4dbed955abc0",
           "path": "README.md"
         },
         {
@@ -464,7 +481,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "f44c64a3f846f9319818a9bf60436d724fab0bba044e8b915cc578ef160124e7",
+          "hash": "44781210dc0c5727765fb4799e48cec2b05303c0d742785673ea35f07a287e62",
           "path": "SECURITY.md"
         },
         {
@@ -476,11 +493,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "b466220cfd54cc7f426703ce81d32881c2991a18b0239e67423e8c818c0eb555",
+          "hash": "091798c322a8e3a0b84aeb6af28be81ad5826586ec4998bc1ca64bfc82cd487e",
           "path": "package-lock.json"
         },
         {
-          "hash": "db7170bb8096fd0f4cde5b99bf423542a3a6353582f090b0565dddea0539deb6",
+          "hash": "baf439179578ce1c33e5fdb75445e807c6522f764236a4382b095895c486065d",
           "path": "package.json"
         },
         {
@@ -564,11 +581,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "b7affd04f167102b8ad8edaf072375feced84a7f5b18ce8e9bcebe78a63ab581",
+          "hash": "b7e9e694d6ed9a6f62050d3665a963cb5abdd052f4e69174b72b6f77e46e1110",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "bbd4952382b8b78ce295d266dd6908e8c7c8a709ad8ead4393bbfac84f65239a",
           "path": "site/package.json"
         },
         {
@@ -834,6 +851,41 @@
           ],
           "path": "test/determinism.test.mjs",
           "sequences": []
+        },
+        {
+          "hash": "c285106853bacbaf784a14525a7b733385cd59bd24149b4b64cd6031105b588d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "bin/cli-args.js",
+            "tools/diagnosis/sim.mjs",
+            "test/playability.harness.mjs"
+          ],
+          "importsFiles": [
+            "bin/cli-args.js",
+            "test/playability.harness.mjs",
+            "tools/diagnosis/sim.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            }
+          ],
+          "path": "test/fuzz.test.js",
+          "testFramework": "node --test"
         },
         {
           "hash": "048634f7950c4c15e4e0dd5c35baed44a192be220bee8b345ec41eaebf56d67f",
@@ -1204,7 +1256,19 @@
             "runDiagnosisBatch",
             "runDiagnosisGame"
           ],
-          "hash": "70b66764cf43592b654cf8b6719c4ac251bdfbd6b18d6db88bd58e05736e1637",
+          "failurePaths": [
+            {
+              "in": "runBatchGame",
+              "kind": "throw",
+              "line": 1143
+            },
+            {
+              "in": "runBatchGame",
+              "kind": "throw",
+              "line": 1148
+            }
+          ],
+          "hash": "1e72704db38d0b5125ecc198d4d95fc55011c6144a894caef87378c1e40aefa1",
           "path": "tools/diagnosis/sim.mjs"
         },
         {
@@ -1312,7 +1376,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     }
   ],
@@ -1445,12 +1509,12 @@
         {
           "boundary": "bin",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "tools",
@@ -1476,6 +1540,11 @@
         },
         {
           "job": "test",
+          "path": "test/fuzz.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "test",
           "path": "test/playability.test.mjs",
           "runKind": "executes"
         },
@@ -1485,7 +1554,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -1501,7 +1570,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 3,
+          "files": 4,
           "job": "test",
           "junit": true,
           "runner": "node --test",
@@ -1525,7 +1594,8 @@
             "package-lock.json",
             "package.json",
             "release/**",
-            "test/**"
+            "test/**",
+            "tools/**"
           ]
         },
         {
@@ -1541,7 +1611,8 @@
             "package-lock.json",
             "package.json",
             "release/**",
-            "test/**"
+            "test/**",
+            "tools/**"
           ]
         },
         {
@@ -1644,6 +1715,7 @@
       "permissions": [
         "contents:read",
         "id-token:write",
+        "pages:read",
         "pages:write"
       ],
       "pushes": false,
@@ -1718,19 +1790,15 @@
       "commands": [
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
           "programs": [
-            "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "echo"
           ],
-          "step": "Install npm >=11.5 in sandbox for OIDC trusted-publishing auth"
+          "step": "Resolve tag"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
           "programs": [
             "echo",
             "node"
@@ -1739,7 +1807,7 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
           "programs": [
             "npm"
           ],
@@ -1747,15 +1815,23 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
           "programs": [
             "npm"
           ],
-          "step": "Smoke tests"
+          "step": "Dependency audit"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Run tests"
+        },
+        {
+          "dir": "",
+          "job": "verify",
           "programs": [
             "npm"
           ],
@@ -1763,38 +1839,86 @@
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "verify",
           "programs": [
+            "cat",
             "cd",
-            "echo",
-            "ls",
+            "mkdir",
+            "npm",
+            "sha256sum",
             "zip"
           ],
-          "step": "Build release zip"
+          "step": "Build release assets and checksums"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "stage-draft",
           "programs": [
+            "cosign",
+            "ls"
+          ],
+          "step": "Keyless Cosign sign release assets"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Create or update draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "sed"
+          ],
+          "step": "Strip _authToken from npmrc for OIDC exchange"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "1",
+            "echo",
             "npm"
           ],
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
         },
         {
           "dir": "",
-          "job": "release",
+          "job": "publish-release",
           "programs": [
             "gh"
           ],
-          "step": "Create GitHub Release"
+          "step": "Publish immutable GitHub Release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "stage-draft"
+          ],
+          "pushes": false,
+          "sends": [
+            "releases"
+          ],
+          "stages": [],
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
-          "name": "release",
+          "name": "verify",
           "runsOn": [
             {
               "labels": [
@@ -1811,13 +1935,74 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-npm",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "Setup Node",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -1825,16 +2010,18 @@
       "landings": [],
       "mentions": [
         {
-          "job": "release",
+          "job": "stage-draft",
           "path": "CHANGELOG.md"
         },
         {
-          "job": "release",
+          "job": "verify",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
+        "contents:read",
         "contents:write",
         "id-token:write"
       ],
@@ -1843,7 +2030,16 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 4
+          "files": 5
+        },
+        {
+          "boundary": "bin",
+          "depth": 1,
+          "enters": {
+            "file": "bin/cli-args.js",
+            "from": "test/fuzz.test.js"
+          },
+          "files": 1
         },
         {
           "boundary": "tools",
@@ -1858,26 +2054,35 @@
       "readers": [],
       "runs": [
         {
-          "job": "release",
+          "job": "verify",
           "path": "test/determinism.test.mjs",
           "runKind": "executes"
         },
         {
-          "job": "release",
+          "job": "verify",
+          "path": "test/fuzz.test.js",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
           "path": "test/playability.test.mjs",
           "runKind": "executes"
         },
         {
-          "job": "release",
+          "job": "verify",
           "path": "test/smoke.test.mjs",
           "runKind": "executes"
         }
       ],
-      "runsCount": 3,
+      "runsCount": 4,
       "secrets": [
         "GITHUB_TOKEN"
       ],
       "sends": {
+        "assets": [
+          "file:release-assets/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -1894,15 +2099,15 @@
         "publishesTo": [
           "npm"
         ],
-        "releases": true
+        "releases": false
       },
       "stages": [],
       "tests": [
         {
-          "files": 3,
-          "job": "release",
+          "files": 4,
+          "job": "verify",
           "runner": "node --test",
-          "step": "Smoke tests",
+          "step": "Run tests",
           "through": [
             "npm test"
           ]
@@ -1920,10 +2125,83 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-node"
+        "actions/download-artifact",
+        "actions/setup-node",
+        "actions/upload-artifact",
+        "sigstore/cosign-installer"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "29 10 * * 4",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -1941,7 +2219,7 @@
         {
           "boundary": "bin",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -1983,7 +2261,7 @@
         {
           "boundary": "bin",
           "depth": 0,
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -2016,13 +2294,19 @@
       "from": "test",
       "fromTests": true,
       "kind": "file",
+      "to": "bin"
+    },
+    {
+      "from": "test",
+      "fromTests": true,
+      "kind": "file",
       "to": "tools"
     }
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2ebabc0aca75eecc800cee653aad05851ad3785a",
-    "tracked": 160
+    "commit": "910a469fa810ba484e5b15ca5af2f79c71e9a6f7",
+    "tracked": 164
   },
   "landings": [
     {
@@ -2313,6 +2597,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "jsdom",
       "purl": "pkg:npm/jsdom",
       "range": "^29.1.1",
@@ -2325,8 +2619,8 @@
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
-      "range": "^0.42.0",
-      "version": "0.42.0",
+      "range": "^0.43.2",
+      "version": "0.43.2",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2345,8 +2639,8 @@
       "manifest": "site/package.json",
       "name": "@tailwindcss/vite",
       "purl": "pkg:npm/%40tailwindcss/vite",
-      "range": "^4.2.0",
-      "version": "4.3.3",
+      "range": "^4.3.5",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2355,8 +2649,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.4.13",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -2366,7 +2660,7 @@
       "name": "tailwindcss",
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
-      "version": "4.3.3",
+      "version": "4.3.5",
       "versionFrom": "site/package-lock.json"
     }
   ],
@@ -2386,6 +2680,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 6,
+  "testFiles": 7,
   "unassigned": []
 }

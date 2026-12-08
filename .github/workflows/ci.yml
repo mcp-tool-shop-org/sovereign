@@ -8,6 +8,7 @@ on:
       - 'package-lock.json'
       - 'bin/**'
       - 'test/**'
+      - 'tools/**'
       - 'release/**'
       - '.github/workflows/**'
       - 'atlas/**'
@@ -20,6 +21,7 @@ on:
       - 'package-lock.json'
       - 'bin/**'
       - 'test/**'
+      - 'tools/**'
       - 'release/**'
       - '.github/workflows/**'
       - 'atlas/**'
@@ -27,8 +29,7 @@ on:
       - 'codecov.yml'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
@@ -38,6 +39,8 @@ jobs:
   test:
     name: Test · Node ${{ matrix.node }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -48,7 +51,9 @@ jobs:
       COVERAGE_LEG: ${{ matrix.node == 20 && (github.event_name == 'pull_request' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Atlas needs Node 22 or later, so the check runs once, on the Node 20 cell,
       # before that cell's own Node setup.
@@ -63,12 +68,12 @@ jobs:
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
       - name: Setup Node
-        uses: actions/setup-node@v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm ci
 
       - name: Smoke tests
         id: tests
@@ -141,7 +146,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

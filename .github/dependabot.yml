@@ -4,7 +4,7 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     groups:
       # Minor + patch only, so a breaking major still opens as its OWN PR.
       all-github-actions:
@@ -20,7 +20,7 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     groups:
       # Minor + patch only, so a breaking major still opens as its OWN PR.
       all-npm:
@@ -42,7 +42,7 @@ updates:
     directory: "/site"
     schedule:
       interval: "monthly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     groups:
       # Minor + patch only, so a breaking major still opens as its OWN PR.
       all-npm:
