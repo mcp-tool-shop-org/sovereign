@@ -25,14 +25,16 @@
   ],
   "scripts": {
     "verify": "bash verify.sh",
-    "test": "node --test test/smoke.test.mjs test/determinism.test.mjs test/playability.test.mjs",
+    "test": "node --test test/smoke.test.mjs test/determinism.test.mjs test/playability.test.mjs test/fuzz.test.js",
     "test:determinism": "node test/determinism.test.mjs",
     "test:playability": "node test/playability.test.mjs",
+    "test:fuzz": "node --test test/fuzz.test.js",
     "coverage": "c8 --reporter=text --reporter=lcov --include='bin/**' node test/smoke.test.mjs",
     "play": "node bin/sovereign.js"
   },
   "devDependencies": {
     "c8": "^12.0.0",
+    "fast-check": "^4.11.0",
     "jsdom": "^29.1.1"
   },
   "keywords": [

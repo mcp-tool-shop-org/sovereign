@@ -1139,10 +1139,20 @@ reduce = function(s, action) {
 
 /* runBatchGame — verbatim 3485-3578 */
 function runBatchGame(seed, profileTriplet, charterEnabled) {
+  if (!Array.isArray(profileTriplet) || profileTriplet.length !== 3) {
+    throw new TypeError('profileTriplet must be a 3-element array of valid profile keys');
+  }
+  for (let i = 0; i < 3; i++) {
+    const prof = profileTriplet[i];
+    if (typeof prof !== 'string' || !Object.hasOwn(PROFILES, prof)) {
+      throw new RangeError(`Unknown profile key at slot ${i}: ${String(prof)}`);
+    }
+  }
   let s = initialState(seed);
   for (let i = 0; i < 3; i++) {
-    s.players[i].profile = profileTriplet[i];
-    s.players[i].name = PROFILE_DEFAULT_NAMES[profileTriplet[i]] || PROFILES[profileTriplet[i]].label;
+    const prof = profileTriplet[i];
+    s.players[i].profile = prof;
+    s.players[i].name = Object.hasOwn(PROFILE_DEFAULT_NAMES, prof) ? PROFILE_DEFAULT_NAMES[prof] : PROFILES[prof].label;
   }
   s.ledger[0].detail = 'Batch game · seed ' + seed + ' · ' + s.players.map(p => p.name).join(' + ');
   const savedToggle = __CHARTER_ENABLED;
@@ -1346,6 +1356,7 @@ adjustTrack = function(s, key, delta, reason) {
 };
 
 function classifyTrackSource(reason) {
+  if (typeof reason !== 'string') return { type: 'Other', name: String(reason ?? '') };
   for (const act of ACTS) {
     if (reason === act.name + ' passed') return { type: 'Act', name: act.name };
   }

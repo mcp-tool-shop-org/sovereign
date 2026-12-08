@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import { parseCliArgs } from './cli-args.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = resolve(HERE, '..');
@@ -123,43 +124,26 @@ function openInBrowser(absPath) {
 }
 
 // --- CLI dispatch --------------------------------------------------------
-const args = process.argv.slice(2);
+const parsed = parseCliArgs(process.argv.slice(2));
+LOG.quiet = parsed.quiet;
+LOG.debug = parsed.debug;
 
-// Flag parsing
-LOG.quiet = args.includes('--quiet') || args.includes('-q');
-LOG.debug = args.includes('--debug');
-
-if (args.includes('--help') || args.includes('-h')) {
+if (!parsed.ok) {
+  fail(parsed.error, parsed.exitCode ?? 1);
+}
+if (parsed.action === 'help') {
   help();
   process.exit(0);
 }
-if (args.includes('--version') || args.includes('-v')) {
+if (parsed.action === 'version') {
   console.log(readVersion());
   process.exit(0);
 }
 
-// Validate unknown flags (user-error vs. runtime-error distinction)
-const KNOWN = new Set([
-  '--print', '--start', '--path',
-  '--quiet', '-q', '--debug',
-  '--version', '-v', '--help', '-h',
-]);
-for (const a of args) {
-  if (a.startsWith('-') && !KNOWN.has(a)) {
-    fail({
-      code: 'E_UNKNOWN_FLAG',
-      message: `Unknown flag: ${a}`,
-      hint: 'Run `sovereign --help` for the flag list.',
-      retryable: false,
-    }, 1);
-  }
-}
-
 let target = TARGETS.game;
-if (args.includes('--print')) target = TARGETS.print;
-else if (args.includes('--start')) target = TARGETS.start;
-
-if (args.includes('--path')) {
+if (parsed.targetKey === 'print') target = TARGETS.print;
+else if (parsed.targetKey === 'start') target = TARGETS.start;
+if (parsed.action === 'path') {
   console.log(target);
   process.exit(0);
 }

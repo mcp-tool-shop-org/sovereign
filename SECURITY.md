@@ -9,7 +9,10 @@
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Report security vulnerabilities privately through GitHub Security Advisories:
+
+- **Private advisory (preferred):** https://github.com/mcp-tool-shop-org/sovereign/security/advisories/new
+- **Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability
@@ -19,11 +22,11 @@ Include:
 
 ### Response timeline
 
-| Action             | Target   |
-|--------------------|----------|
-| Acknowledge report | 48 hours |
-| Assess severity    | 7 days   |
-| Release fix        | 30 days  |
+| Action                    | Target   |
+|---------------------------|----------|
+| Acknowledge report        | 48 hours |
+| Assess severity           | 7 days   |
+| Coordinated disclosure SLA| 90 days  |
 
 ## Threat model
 
