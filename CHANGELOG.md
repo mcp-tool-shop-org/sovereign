@@ -5,6 +5,16 @@
 
 ---
 
+## [1.5.4] - 2026-12-08
+
+**Patch.** Security hardening, supply-chain pinning, fuzzing, and CI/release improvements (no gameplay change):
+
+- **OpenSSF Scorecard & Best Practices hardening:** Added weekly `scorecard.yml` workflow, pinned GitHub Actions to full commit SHAs, narrowed workflow token permissions, hardened release/Pages workflows (Cosign keyless signing, SLSA build provenance attestation, OIDC npm trusted publishing), and added OpenSSF Best Practices passing badge and `SECURITY.md` / `CONTRIBUTING.md` updates.
+- **Fuzzing & CLI input hardening:** Extracted `bin/cli-args.js` with `parseCliArgs` and added property-based fuzz tests (`test/fuzz.test.js` via `fast-check`) covering CLI argument parsing and game simulation paths.
+- **Dependency & CI fixes:** Remediated transitive advisories (`glob`, `minimatch`, `cross-spawn`, `undici`, `source-map-js`, `devalue`), updated Codecov OIDC reporting, and adopted `@dogfood-lab/atlas` repository map checks in CI.
+
+---
+
 ## v1.5.3 — Clearer README + refreshed translations — 2026-05-29
 
 **Patch.** Rewrote the README to lead with what the game is and why you'd play it (instead of a status block), and refreshed all seven translations to match. Documentation only — no gameplay change.

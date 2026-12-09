@@ -1,19 +1,14 @@
 # sovereign: how it works
 
-Mapped at 2026-12-08 from commit 910a469 by Atlas 1.28.0.
+Mapped at 2026-12-09 from commit ca6ec07 by Atlas 1.28.0.
 
 ## What this is
 
 8 parts, mostly JavaScript (54 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.
 
-## What changed since 2026-12-05 (2ebabc0)
+## What changed since 2026-12-08 (910a469)
 
-- test now imports bin.
-- CI's pull request trigger now also names `tools/**`.
-- CI's push trigger now also names `tools/**`.
-- CI now also runs test/fuzz.test.js.
-- And 2 more changes to doors.
-- 4 files added and 13 changed content, across 7 parts.
+Nothing structural changed since 2026-12-08; 5 files changed content.
 
 ## What comes in
 
@@ -56,7 +51,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -92,6 +87,6 @@ Read those in order to follow one pull request end to end.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
 - 1 read goes to a path its caller passes, not to this repository.
 - 1 command is built at run time and not followed.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

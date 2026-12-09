@@ -290,7 +290,7 @@
           "path": "release/00-START-HERE.html"
         },
         {
-          "hash": "641c968caa763eb9fdcb3745e7434b538867ae25d33f9ad0de75219292ba73bb",
+          "hash": "04cef41acb96a20e5f76a6fc06f40ecf8bff1255cdae1a4c77fd69ae87c22d2b",
           "path": "release/CHANGELOG.md"
         },
         {
@@ -433,7 +433,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "641c968caa763eb9fdcb3745e7434b538867ae25d33f9ad0de75219292ba73bb",
+          "hash": "04cef41acb96a20e5f76a6fc06f40ecf8bff1255cdae1a4c77fd69ae87c22d2b",
           "path": "CHANGELOG.md"
         },
         {
@@ -465,7 +465,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "78410acef5000c12e8b7fcf34eafef938854fd9b3e06ea39eccf4dbed955abc0",
+          "hash": "c99f4ddd3b49a94fc4c19d4e6855b81a9ab2aaa6c18a6209bac5074e433569f1",
           "path": "README.md"
         },
         {
@@ -493,11 +493,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "091798c322a8e3a0b84aeb6af28be81ad5826586ec4998bc1ca64bfc82cd487e",
+          "hash": "da8f90964b340aca17ffbf628065cc967c0dd82acd51e93f9b2623a175960d8b",
           "path": "package-lock.json"
         },
         {
-          "hash": "baf439179578ce1c33e5fdb75445e807c6522f764236a4382b095895c486065d",
+          "hash": "948ff078808418436cb6c46e83d060683b0bbc390f8764f4d981136f4ef1dc8a",
           "path": "package.json"
         },
         {
@@ -2305,7 +2305,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "910a469fa810ba484e5b15ca5af2f79c71e9a6f7",
+    "commit": "ca6ec07b7434749926abc3e84234df4d8c214e7f",
     "tracked": 164
   },
   "landings": [
@@ -2570,7 +2570,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.5.3"
+      "version": "1.5.4"
     },
     {
       "name": "site",
@@ -2675,7 +2675,7 @@
       "name": "@mcptoolshop/sovereign",
       "purl": "pkg:npm/%40mcptoolshop/sovereign",
       "repository": "https://github.com/mcp-tool-shop-org/sovereign",
-      "version": "1.5.3"
+      "version": "1.5.4"
     }
   ],
   "submodules": [],
