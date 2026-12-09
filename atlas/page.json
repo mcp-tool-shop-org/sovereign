@@ -38,68 +38,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 13,
+      "changed": 5,
       "moved": 0,
-      "parts": 7,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "test now imports bin.",
-        "subjects": [
-          "test",
-          "bin"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's pull request trigger now also names `tools/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `tools/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs test/fuzz.test.js.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "test/fuzz.test.js"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 13 changed content, across 7 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 5 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "2ebabc0aca75eecc800cee653aad05851ad3785a",
-      "generatedAt": "2026-12-05T19:37:08.932Z"
+      "commit": "910a469fa810ba484e5b15ca5af2f79c71e9a6f7",
+      "generatedAt": "2026-12-08T18:19:25.675Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "910a469fa810ba484e5b15ca5af2f79c71e9a6f7",
+  "commit": "ca6ec07b7434749926abc3e84234df4d8c214e7f",
   "defaultBranch": "main",
   "derived": "8 parts, mostly JavaScript (54 files), HTML (39), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 6 doors; CI and Release each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run sovereign. People import @mcptoolshop/sovereign.",
   "doors": [
@@ -318,13 +283,13 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T18:19:25.675Z",
+  "generatedAt": "2026-12-09T05:14:13.934Z",
   "limits": [
     "10 writes and 9 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "1 read goes to a path its caller passes, not to this repository.",
     "1 command is built at run time and not followed.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
