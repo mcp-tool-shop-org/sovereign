@@ -7,14 +7,16 @@
 <style>
 :root {
   --revolutionary-debt: #6E1F1E;
-  --state-debt: #4A6B8A;
+  --state-debt: #2E5070;
+  --revenue-system: #7A530B;
   --national-finance: #1F2D52;
-  --commercial-infrastructure: #2E7A6B;
-  --manufactures: #8C8A2E;
+  --commercial-infrastructure: #1B5E50;
+  --manufactures: #575615;
   --parchment: #F0E6CD;
   --parchment-2: #E6DABC;
   --ink: #1A1612;
-  --highlight: #C8392E;
+  --ink-muted: #4D453B;
+  --highlight: #A8241B;
   --rule: rgba(26,22,18,0.55);
   --rule-soft: rgba(26,22,18,0.22);
   --display: "Baskerville","Big Caslon","Hoefler Text","Garamond","Times New Roman",serif;
@@ -132,7 +134,7 @@ code, pre { font-family: var(--mono); }
   margin-top: 4px;
 }
 .summary .stat.pass .n  { color: var(--commercial-infrastructure); }
-.summary .stat.minor .n { color: var(--revenue-system, #C28A28); }
+.summary .stat.minor .n { color: var(--revenue-system, #7A530B); }
 .summary .stat.fail .n  { color: var(--highlight); }
 
 table.audit {
@@ -166,7 +168,7 @@ table.audit td.v {
   width: 90px;
 }
 table.audit td.v.pass  { color: var(--commercial-infrastructure); }
-table.audit td.v.minor { color: #B07A1F; }
+table.audit td.v.minor { color: var(--revenue-system, #7A530B); }
 table.audit td.v.fail  { color: var(--highlight); }
 table.audit td.check { font-family: var(--body); }
 table.audit td.notes { color: rgba(26,22,18,0.78); font-size: 10px; }

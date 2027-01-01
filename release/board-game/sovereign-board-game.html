@@ -12,16 +12,17 @@
    ===================================================================== */
 :root {
   --revolutionary-debt:        #6E1F1E;
-  --state-debt:                #4A6B8A;
-  --revenue-system:            #C28A28;
-  --commercial-infrastructure: #2E7A6B;
+  --state-debt:                #2E5070;
+  --revenue-system:            #7A530B;
+  --commercial-infrastructure: #1B5E50;
   --national-finance:          #1F2D52;
-  --internal-improvements:     #B85A28;
-  --manufactures:              #8C8A2E;
+  --internal-improvements:     #8C3F14;
+  --manufactures:              #575615;
   --strategic-industry:        #3A3A3A;
   --parchment:                 #F0E6CD;
   --ink:                       #1A1612;
-  --highlight:                 #C8392E;
+  --ink-muted:                 #4D453B;
+  --highlight:                 #A8241B;
   --parchment-2:               #E6DABC;
   --rule:                      rgba(26,22,18,0.55);
   --rule-soft:                 rgba(26,22,18,0.22);
@@ -219,7 +220,7 @@ html, body {
 .laps .row { display: flex; gap: 6px; }
 .laps .cell { width: 36px; height: 36px; border: 1.5px solid var(--ink); background: var(--parchment); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 18px; position: relative; }
 .laps .cell::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--rule-soft); }
-.laps .cell .small { position: absolute; top: 2px; left: 4px; font-family: var(--mono); font-size: 7px; letter-spacing: .08em; opacity: .65; }
+.laps .cell .small { position: absolute; top: 2px; left: 4px; font-family: var(--mono); font-size: 7px; letter-spacing: .08em; color: var(--ink-muted); }
 .mechanics { text-align: right; border: 1px solid var(--ink); padding: 10px 12px; background: var(--parchment-2); }
 .mechanics .label { font-family: var(--ui); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
 .mechanics .line { font-family: var(--display); font-size: 14px; line-height: 1.3; }
@@ -272,7 +273,7 @@ html, body {
 .card .pay td { padding: 1.5px 8px; border-bottom: 0.5px solid var(--rule-soft); vertical-align: middle; line-height: 1.2; }
 .card .pay tr:last-child td { border-bottom: 0; }
 .card .pay td.tier { text-transform: uppercase; font-weight: 700; font-size: 8.5px; }
-.card .pay td.sub { font-family: var(--mono); font-size: 7.5px; opacity: .7; text-align: right; padding-right: 3px; }
+.card .pay td.sub { font-family: var(--mono); font-size: 7.5px; color: var(--ink-muted); text-align: right; padding-right: 3px; }
 .card .pay td.val { font-family: var(--display); font-size: 12px; text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; }
 .card .pay tr.base td { background: rgba(26,22,18,0.04); }
 .card .pay tr.fullset td { font-style: italic; }
@@ -1218,7 +1219,7 @@ function renderSpace(s) {
   } else if (s.kind === 'tax') {
     foot.innerHTML = `<span class="kind">${s.kindLabel}</span><span class="price">${s.price}</span>`;
   } else {
-    foot.innerHTML = `<span class="kind">${s.kindLabel}</span><span class="price" style="opacity:.6">card</span>`;
+    foot.innerHTML = `<span class="kind">${s.kindLabel}</span><span class="price" style="color:var(--ink-muted)">card</span>`;
   }
   c.appendChild(foot);
   sp.appendChild(c);
@@ -1228,7 +1229,7 @@ function renderCorner(s) {
   const c = el('div', `corner corner-${s.side} ${s.kind}`);
   c.dataset.num = s.num;
   const content = el('div', 'content');
-  content.innerHTML = `<div class="head">${s.title}</div><div class="glyph-ring">${svgUse(s.icon)}</div><div class="sub">${s.sub}</div><div class="mono" style="font-family:var(--mono);font-size:8px;letter-spacing:.14em;opacity:.65;margin-top:2px">SPACE ${pad(s.num)}</div>`;
+  content.innerHTML = `<div class="head">${s.title}</div><div class="glyph-ring">${svgUse(s.icon)}</div><div class="sub">${s.sub}</div><div class="mono" style="font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--ink-muted);margin-top:2px">SPACE ${pad(s.num)}</div>`;
   c.appendChild(content);
   return c;
 }
@@ -1915,7 +1916,7 @@ if (toc) {
         <div class="bo-eyebrow">Digital Board Overview</div>
         <div class="bo-sub">The assembled 17 × 17 in board, screen-only · print sheets 2 – 5 for the physical playing surface.</div>
       </div>
-      <div class="bo-eyebrow" style="opacity:.65">Digital-only</div>
+      <div class="bo-eyebrow" style="color:var(--ink-muted)">Digital-only</div>
     </div>
     <div class="bo-stage"><div class="board"></div></div>
     <div class="bo-note"><span>Tiles A / B / C / D → sheets 2 – 5</span><span>Same render pipeline as print</span></div>`;
