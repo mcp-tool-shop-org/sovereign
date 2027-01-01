@@ -1,5 +1,30 @@
-:root {
+/* Dark mode (default Starlight theme) */
+:root,
+:root[data-theme='dark'] {
   --sl-color-accent-low: #451a03;
   --sl-color-accent: #d97706;
   --sl-color-accent-high: #fbbf24;
+}
+
+/* Light mode — WCAG 2.2 AA contrast (>= 4.5:1 text, >= 3:1 UI borders) */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fef3c7;
+  --sl-color-accent: #92400e;
+  --sl-color-accent-high: #78350f;
+  --sl-color-text-accent: #92400e;
+  --sl-color-hairline-light: #71717a;
+  --sl-color-gray-5: #71717a;
+}
+
+/* Reflow & narrow-viewport (320px) safety for code blocks and tables */
+.sl-markdown-content pre,
+.sl-markdown-content .expressive-code,
+.sl-markdown-content table {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
 }
