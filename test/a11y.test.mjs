@@ -128,9 +128,10 @@ describe('WCAG 2.2 AA Contrast — Sovereign game & audit pages [bb5ace0b]', () 
     }
   });
 
-  it('site/public/digital-mode/sovereign-solo.html stays in sync with release copy', () => {
+  it('site/public/digital-mode/sovereign-solo.html stays a redirect stub to release copy', () => {
     const pubHtml = readFileSync(resolve(ROOT, 'site/public/digital-mode/sovereign-solo.html'), 'utf8');
-    assert.equal(pubHtml, soloHtml, 'site/public copy of sovereign-solo.html diverged from release/');
+    assert.ok(pubHtml.includes('../release/digital-mode/sovereign-solo.html'), 'redirect stub must target ../release/digital-mode/sovereign-solo.html');
+    assert.ok(pubHtml.split(/\r?\n/).length <= 30, 'site/public/digital-mode/sovereign-solo.html must remain a lightweight redirect stub');
   });
 
   const parchmentPages = [
