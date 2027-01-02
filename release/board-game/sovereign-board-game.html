@@ -44,6 +44,7 @@ html, body {
   background: #2A2622;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .viewport { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 32px 16px 96px; }
 .page {
   width: 8.5in; min-height: 11in; background: var(--parchment); color: var(--ink); position: relative;
@@ -192,7 +193,7 @@ html, body {
 .c-mid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; padding: 0 10px; }
 .tracks { display: flex; flex-direction: column; gap: 14px; }
 .tracks .panel-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 4px; }
-.tracks .panel-head h3 { font-family: var(--ui); font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin: 0; }
+.tracks .panel-head h2, .tracks .panel-head h3 { font-family: var(--ui); font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin: 0; }
 .tracks .panel-head .note { font-family: var(--display); font-style: italic; font-size: 11px; }
 .track { display: grid; grid-template-columns: 140px 1fr 64px; align-items: center; gap: 12px; }
 .track .label { display: flex; align-items: center; gap: 6px; font-family: var(--ui); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
@@ -208,7 +209,7 @@ html, body {
 .track.t-indust .scale .pip { color: var(--manufactures); }
 .track .cap-note { font-family: var(--mono); font-size: 9px; text-align: right; line-height: 1.2; opacity: .8; }
 .acts-list { border: 1.5px solid var(--ink); padding: 12px 14px; }
-.acts-list h3 { font-family: var(--ui); font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin: 4px 0 8px; }
+.acts-list h2, .acts-list h3 { font-family: var(--ui); font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin: 4px 0 8px; }
 .acts-list ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .acts-list li { display: grid; grid-template-columns: 22px 22px 1fr; align-items: center; gap: 8px; font-family: var(--body); font-size: 11.5px; }
 .acts-list li .n { font-family: var(--mono); font-size: 10px; background: var(--ink); color: var(--parchment); width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
@@ -216,7 +217,7 @@ html, body {
 .acts-list li .name { font-family: var(--display); font-size: 13px; }
 .c-foot { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; padding: 0 10px; }
 .laps { display: flex; flex-direction: column; gap: 4px; }
-.laps h3 { font-family: var(--ui); font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 4px; }
+.laps h2, .laps h3 { font-family: var(--ui); font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 4px; }
 .laps .row { display: flex; gap: 6px; }
 .laps .cell { width: 36px; height: 36px; border: 1.5px solid var(--ink); background: var(--parchment); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 18px; position: relative; }
 .laps .cell::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--rule-soft); }
@@ -270,13 +271,13 @@ html, body {
 .card .pay .pay-head { background: var(--ink); color: var(--parchment); display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-family: var(--ui); font-size: 7.5px; letter-spacing: .22em; text-transform: uppercase; }
 .card .pay .pay-head .legend { font-family: var(--mono); font-size: 7px; opacity: .85; }
 .card .pay table { width: 100%; border-collapse: collapse; font-family: var(--ui); font-size: 9px; letter-spacing: .08em; }
-.card .pay td { padding: 1.5px 8px; border-bottom: 0.5px solid var(--rule-soft); vertical-align: middle; line-height: 1.2; }
-.card .pay tr:last-child td { border-bottom: 0; }
-.card .pay td.tier { text-transform: uppercase; font-weight: 700; font-size: 8.5px; }
+.card .pay th, .card .pay td { padding: 1.5px 8px; border-bottom: 0.5px solid var(--rule-soft); vertical-align: middle; line-height: 1.2; text-align: left; }
+.card .pay tr:last-child th, .card .pay tr:last-child td { border-bottom: 0; }
+.card .pay th.tier, .card .pay td.tier { text-transform: uppercase; font-weight: 700; font-size: 8.5px; }
 .card .pay td.sub { font-family: var(--mono); font-size: 7.5px; color: var(--ink-muted); text-align: right; padding-right: 3px; }
 .card .pay td.val { font-family: var(--display); font-size: 12px; text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums; }
-.card .pay tr.base td { background: rgba(26,22,18,0.04); }
-.card .pay tr.fullset td { font-style: italic; }
+.card .pay tr.base th, .card .pay tr.base td { background: rgba(26,22,18,0.04); }
+.card .pay tr.fullset th, .card .pay tr.fullset td { font-style: italic; }
 .card .pay .rules-list { display: flex; flex-direction: column; padding: 4px 8px; gap: 4px; height: 100%; justify-content: space-around; }
 .card .pay .rules-list .row { display: grid; grid-template-columns: 1fr auto; align-items: center; font-family: var(--ui); font-size: 8.5px; line-height: 1.18; gap: 6px; }
 .card .pay .rules-list .row .cond { font-family: var(--body); font-size: 9px; line-height: 1.18; letter-spacing: 0; }
@@ -438,7 +439,7 @@ html, body {
 .role .body .ability { font-family: var(--body); font-size: 13px; line-height: 1.4; align-self: center; padding: 0 6px; }
 .role .body .ability strong { font-family: var(--display); font-weight: 700; }
 .role .reminders { margin: 0 14px 6px; border: 1px solid var(--ink); background: var(--parchment-2); padding: 8px 12px; z-index: 2; }
-.role .reminders h3 { font-family: var(--ui); font-size: 8.5px; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 4px; font-weight: 700; }
+.role .reminders h2, .role .reminders h3 { font-family: var(--ui); font-size: 8.5px; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 4px; font-weight: 700; }
 .role .reminders ul { margin: 0; padding-left: 14px; }
 .role .reminders li { font-family: var(--body); font-size: 9.5px; line-height: 1.35; margin: 0 0 1px; }
 .role .foot { border-top: 1px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-family: var(--ui); font-size: 8px; letter-spacing: .18em; text-transform: uppercase; z-index: 2; }
@@ -653,11 +654,13 @@ html, body {
 .cover-title { font-family: var(--display); font-size: 72px; line-height: 0.95; letter-spacing: -.01em; margin: 0 0 6px; }
 .cover-sub { font-family: var(--display); font-style: italic; font-size: 16px; line-height: 1.4; max-width: 66ch; margin: 0 0 18px; }
 .cover-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.cover-cols h3 { font-family: var(--ui); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 6px; }
+.cover-cols h2, .cover-cols h3 { font-family: var(--ui); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 6px; }
 .cover-cols ul, .cover-cols ol { padding-left: 18px; margin: 0 0 8px; }
 .cover-cols li { font-family: var(--body); font-size: 11.5px; line-height: 1.5; }
 .contents { border: 1px solid var(--ink); padding: 12px; background: var(--parchment-2); margin-top: 14px; }
 .contents table { width: 100%; border-collapse: collapse; }
+.contents th { padding: 3px 8px; text-align: left; font-family: var(--ui); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 8.5px; background: var(--ink); color: var(--parchment); }
+.contents th:last-child { text-align: right; }
 .contents td { padding: 3px 8px; font-family: var(--body); font-size: 10px; line-height: 1.3; border-bottom: 0.5px solid var(--rule-soft); }
 .contents td:first-child { font-family: var(--ui); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 9px; width: 100px; }
 .contents td:last-child { text-align: right; font-family: var(--mono); font-size: 9.5px; width: 110px; }
@@ -669,8 +672,8 @@ html, body {
 .rules-header .rh-sub { font-family: var(--display); font-style: italic; font-size: 14px; margin-bottom: 14px; display: block; }
 .rules-cols { columns: 2; column-gap: 24px; column-rule: 0.5px solid var(--rule-soft); }
 .rules-cols section { break-inside: avoid; margin-bottom: 12px; }
-.rules-cols h3 { font-family: var(--ui); font-size: 9.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--national-finance); margin: 0 0 4px; border-bottom: 0.5px solid var(--ink); padding-bottom: 2px; }
-.rules-cols h3 .num { font-family: var(--mono); font-size: 9px; margin-right: 8px; opacity: .8; }
+.rules-cols h2, .rules-cols h3 { font-family: var(--ui); font-size: 9.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--national-finance); margin: 0 0 4px; border-bottom: 0.5px solid var(--ink); padding-bottom: 2px; }
+.rules-cols h2 .num, .rules-cols h3 .num { font-family: var(--mono); font-size: 9px; margin-right: 8px; opacity: .8; }
 .rules-cols p, .rules-cols ul, .rules-cols ol { font-family: var(--body); font-size: 10.5px; line-height: 1.45; margin: 0 0 4px; }
 .rules-cols ul, .rules-cols ol { padding-left: 16px; }
 .rules-cols li { margin-bottom: 2px; }
@@ -686,7 +689,7 @@ html, body {
 .primer-body { columns: 2; column-gap: 26px; column-rule: 0.5px solid var(--rule-soft); }
 .primer-body p { font-family: var(--body); font-size: 11.5px; line-height: 1.5; margin: 0 0 8px; text-indent: 0; }
 .primer-body p:first-of-type::first-letter { font-family: var(--display); font-size: 42px; float: left; line-height: 0.9; margin: 4px 6px 0 0; color: var(--national-finance); }
-.primer-body h3 { font-family: var(--ui); font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--revolutionary-debt); margin: 4px 0 4px; break-after: avoid; }
+.primer-body h2, .primer-body h3 { font-family: var(--ui); font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--revolutionary-debt); margin: 4px 0 4px; break-after: avoid; }
 .primer-pillars { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; break-inside: avoid; }
 .primer-pillars .pillar { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
 .primer-pillars svg { width: 18px; height: 18px; color: var(--ink); margin-top: 1px; }
@@ -724,9 +727,9 @@ html, body {
 
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 
-<div class="viewport" id="viewport">
+<main class="viewport" id="viewport">
   <!-- All sheets are inserted by script.js below. -->
-</div>
+</main>
 
 <script id="content-script">
 window.__RULES_1 = `
@@ -740,12 +743,12 @@ window.__RULES_1 = `
 <div class="rules-cols">
 
   <section>
-    <h3><span class="num">01</span>The Premise</h3>
+    <h2><span class="num">01</span>The Premise</h2>
     <p>It is the early 1790s. The federal Treasury has just opened. Players act as financiers, brokers, and industrialists racing to plant their flag in the new national economy — and to take credit for building it. The player with the most <strong>Influence</strong> at game end wins.</p>
   </section>
 
   <section>
-    <h3><span class="num">02</span>Setup</h3>
+    <h2><span class="num">02</span>Setup</h2>
     <ul>
       <li>Assemble the 17 × 17 in board from the four tiled sheets.</li>
       <li>Each player picks a <strong>Role</strong> card and takes <strong>1 500 TN</strong>.</li>
@@ -757,7 +760,7 @@ window.__RULES_1 = `
   </section>
 
   <section>
-    <h3><span class="num">03</span>A Turn</h3>
+    <h2><span class="num">03</span>A Turn</h2>
     <ol>
       <li>Roll two dice and move clockwise that many spaces.</li>
       <li>Resolve the space you land on (see right).</li>
@@ -767,13 +770,13 @@ window.__RULES_1 = `
   </section>
 
   <section>
-    <h3><span class="num">04</span>Buying Property</h3>
+    <h2><span class="num">04</span>Buying Property</h2>
     <p>Land on an unowned Property, Route, or Institution: you may buy it from the bank at the printed Cost. If you decline, the asset is <strong>auctioned</strong>.</p>
     <p>An auction opens at <strong>10 TN</strong>; all players (including the active player) may bid in any increment. Highest bid pays the bank and takes the card. If no one bids, the asset remains unowned.</p>
   </section>
 
   <section>
-    <h3><span class="num">05</span>Payments</h3>
+    <h2><span class="num">05</span>Payments</h2>
     <p>When an opponent lands on your Property, they pay you the printed amount. The card's payment table is canonical:</p>
     <ul>
       <li><strong>Base</strong> — the standard payment.</li>
@@ -786,12 +789,12 @@ window.__RULES_1 = `
   </section>
 
   <section>
-    <h3><span class="num">06</span>Mortgages</h3>
+    <h2><span class="num">06</span>Mortgages</h2>
     <p>If a Property card prints a Mortgage value, you may mortgage that property: collect the mortgage value from the bank. The property pays nothing while mortgaged. To unmortgage, pay the mortgage value <strong>+ 10 %</strong>. Routes and Institutions have no mortgage in v1.</p>
   </section>
 
   <section>
-    <h3><span class="num">07</span>Corner Spaces</h3>
+    <h2><span class="num">07</span>Corner Spaces</h2>
     <ul>
       <li><strong>Treasury Opens</strong> — start space. See §03.</li>
       <li><strong>Constitutional Crisis</strong> — politically blocked. To leave: pay <strong>50 TN</strong> at start of turn · roll doubles · or skip one full turn and leave on the following turn.</li>
@@ -801,24 +804,24 @@ window.__RULES_1 = `
   </section>
 
   <section>
-    <h3><span class="num">07a</span>Tax Spaces</h3>
+    <h2><span class="num">07a</span>Tax Spaces</h2>
     <p>Tax spaces: pay the amount shown to the bank. <strong>Federal Excise</strong> costs 200 TN. <strong>Speculation Scandal</strong> costs 100 TN <em>and</em> moves Public Resistance <strong>+1</strong>.</p>
   </section>
 
   <section>
-    <h3><span class="num">08</span>Event Spaces</h3>
+    <h2><span class="num">08</span>Event Spaces</h2>
     <p>Landing on <strong>Market Shock</strong> or <strong>Republic Debate</strong>: draw the top card of the matching deck, read it aloud, and resolve. Discard face-up unless the card says "Keep."</p>
   </section>
 
   <section>
-    <h3><span class="num">09</span>Acts of Congress</h3>
+    <h2><span class="num">09</span>Acts of Congress</h2>
     <p>At the start of each lap, reveal the top Act of Congress card and call a vote. <strong>All players vote.</strong> Majority <strong>passes</strong>. Ties <strong>fail</strong>. Resolve the Act's effect if it passes; otherwise place it on the bottom of the Act sequence — the same Act will re-trigger one lap later.</p>
     <p><strong>Passed Acts are placed face-up beside the Track Board.</strong> Their effects remain in force until game end.</p>
     <div class="callout"><strong>Bank Charter</strong> (Lap III) is the decisive Act: Bank of the United States payments rise from 4 × dice to 10 × dice, and the Mint can compound to 20 × dice when the same player owns both Institutions.</div>
   </section>
 
   <section>
-    <h3><span class="num">10</span>Shared Tracks</h3>
+    <h2><span class="num">10</span>Shared Tracks</h2>
     <p>The three tracks affect every player at the table. Move the marker by ± steps as cards and Acts direct. Caps at <strong>12</strong>; further increases ignored.</p>
     <ul>
       <li><strong>Public Credit</strong> (starts 5). If Credit ≤ 2, foreign loans fail; routes pay half. <strong>Default</strong> fires at 0: every player loses 50 % cash + 1 random upgrade. Credit resets to 3.</li>
@@ -842,12 +845,12 @@ window.__RULES_2 = `
 <div class="rules-cols">
 
   <section>
-    <h3><span class="num">11</span>Game End</h3>
+    <h2><span class="num">11</span>Game End</h2>
     <p>The game lasts <strong>7 laps</strong>. After every player has completed lap 7, finish the round so each player has had an equal number of turns. Then score Influence.</p>
   </section>
 
   <section>
-    <h3><span class="num">12</span>Influence Scoring</h3>
+    <h2><span class="num">12</span>Influence Scoring</h2>
     <p>Total every player's Influence Points from the following sources. Highest score wins.</p>
     <ul>
       <li><strong>+1 Influence</strong> per <strong>200 TN</strong> cash held (round down).</li>
@@ -862,7 +865,7 @@ window.__RULES_2 = `
   </section>
 
   <section>
-    <h3><span class="num">13</span>End-Game Bonuses</h3>
+    <h2><span class="num">13</span>End-Game Bonuses</h2>
     <ul>
       <li>If <strong>Public Credit ≥ 8</strong> at game end, each player who owns at least one <strong>National Finance</strong> property gains <strong>⌊ 5 / N ⌋ Influence</strong>, where <em>N</em> is the number of players who own at least one National Finance property (round down each share).</li>
       <li>If <strong>Industrial Capacity ≥ 8</strong>, each Manufactures and Strategic Industry owner gains <strong>+ 2 Influence</strong>.</li>
@@ -870,7 +873,7 @@ window.__RULES_2 = `
   </section>
 
   <section>
-    <h3><span class="num">14</span>Tiebreakers</h3>
+    <h2><span class="num">14</span>Tiebreakers</h2>
     <p>If two or more players tie on total Influence, the tie is broken by strongest contribution to <strong>Public Credit</strong>, in this order:</p>
     <ol>
       <li>Number of times the <strong>Treasury Architect</strong> ability raised Credit during the game.</li>
@@ -880,7 +883,7 @@ window.__RULES_2 = `
   </section>
 
   <section>
-    <h3><span class="num">15</span>Rebellion &amp; Default</h3>
+    <h2><span class="num">15</span>Rebellion &amp; Default</h2>
     <p>These two large events are how the game punishes runaway tracks.</p>
     <ul>
       <li><strong>Default</strong> (Credit = 0): every player loses 50 % cash (round down) and 1 random upgrade chosen by die. Credit resets to 3.</li>
@@ -891,16 +894,16 @@ window.__RULES_2 = `
   </section>
 
   <section>
-    <h3><span class="num">16</span>Trading</h3>
+    <h2><span class="num">16</span>Trading</h2>
     <p>Players may negotiate trades at any time when it is not someone else's roll. A trade may include cash, properties (un-mortgaged or mortgaged), Influence Points already earned, and "kept" event cards. Mortgaged properties transfer with their mortgage liability; the new owner must unmortgage by paying mortgage + 10 %.</p>
   </section>
   <section>
-    <h3><span class="num">17</span>Bankruptcy</h3>
+    <h2><span class="num">17</span>Bankruptcy</h2>
     <p>If you cannot pay an obligation, you may mortgage properties, sell upgrades back to the bank at half their cost, or accept Crisis. If you still cannot pay, you are <strong>bankrupt</strong> — your assets return to the bank, you lose all upgrades, and you continue playing with 0 TN until you collect another 200 TN at Treasury Opens. Each <em>lap</em> you remain bankrupt costs <strong>− 1 Influence</strong> at scoring.</p>
   </section>
 
   <section>
-    <h3><span class="num">18</span>What Wins</h3>
+    <h2><span class="num">18</span>What Wins</h2>
     <p>In playtest, winning lines run through <strong>full sets early</strong>, <strong>Bank Charter</strong> (and the Mint stack), and a Credit reading of <strong>8 or above</strong> at game end. Hoarding cash without owning property is a losing strategy: at 200 TN per Influence, cash converts at the worst exchange rate on the board.</p>
   </section>
 
@@ -919,7 +922,7 @@ window.__PRIMER = `
 
   <p>Alexander Hamilton was thirty-four when George Washington made him the first Secretary of the Treasury. He had two years to invent a federal economy from scratch, and he did it in six interlocking reports.</p>
 
-  <h3>Six Reports, One Machine</h3>
+  <h2>Six Reports, One Machine</h2>
   <p>The <strong>First Report on the Public Credit</strong> (1790) proposed that the federal government honor every continental certificate at full face value — and <em>assume</em> the war debts of each state. Pay them at par, fund them with steady federal revenue, and the dead paper would become live, traded collateral. Speculators bought the certificates from desperate farmers; reformers cried foul; the bill passed anyway, in the famous compromise that moved the capital to the Potomac.</p>
 
   <p>The <strong>Second Report</strong> proposed a <strong>Bank of the United States</strong> — federally chartered, partly federally owned, but operated like a commercial bank. It would hold Treasury deposits, discount merchant bills, and issue banknotes redeemable in specie. Jefferson and Madison argued the Constitution did not authorize it. Hamilton wrote the doctrine of <em>implied powers</em> in reply. Washington signed the charter in 1791. Subscriptions sold out within hours.</p>
@@ -930,18 +933,18 @@ window.__PRIMER = `
 
   <p>Underneath these reports ran one idea: <em>public credit is the lifeblood of the modern state.</em> Pay your debts at par. Tax steadily. Bank centrally. Build infrastructure with chartered companies. Defend the industries that defend the country. Hamilton's system was not free trade and not state socialism — it was a deliberate alliance of federal authority and private capital, designed to crowd in investment instead of crowding it out.</p>
 
-  <h3>Why a Game</h3>
+  <h2>Why a Game</h2>
   <p>Most of <em>Sovereign</em>'s mechanics map onto something Hamilton actually did. Continental Certificates and State Debt cards represent the assumption fight. The Bank of the United States and U.S. Mint are the institutional levers. Revenue System properties are the tariff and excise stream. Routes and Internal Improvements echo the federal post roads and chartered turnpikes. Manufactures and Strategic Industry trace the <em>Report on Manufactures</em>. Public Credit, Public Resistance, and Industrial Capacity are the three numbers Hamilton kept in his head.</p>
 
   <p>Play it once and you'll feel the bargain the Federalists were trying to make: <em>concentrate financial power, distribute industrial gain, and ride out the political backlash.</em> Sometimes the backlash wins. The Whiskey Rebellion fires. The Bank's charter is allowed to expire. Then the next administration starts the cycle again.</p>
 
   <div class="primer-pillars">
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-debt-certificate"/></svg><div><div class="nm">Fund the debt</div><div class="dc">Pay continental and state debts at par.</div></div></div>
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-bank"/></svg><div><div class="nm">Build the bank</div><div class="dc">A chartered national bank to discount and lend.</div></div></div>
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-customs-house"/></svg><div><div class="nm">Tax steadily</div><div class="dc">Tariffs and excise — the federal revenue stream.</div></div></div>
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-route"/></svg><div><div class="nm">Move the goods</div><div class="dc">Post roads, turnpikes, canals, coastwise shipping.</div></div></div>
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-manufactory"/></svg><div><div class="nm">Industrialize</div><div class="dc">Bounties and protection for nascent manufactures.</div></div></div>
-    <div class="pillar"><svg viewBox="0 0 24 24"><use href="#icon-armory-shipyard"/></svg><div><div class="nm">Defend the state</div><div class="dc">Armories, shipyards, and the means of force.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-debt-certificate"/></svg><div><div class="nm">Fund the debt</div><div class="dc">Pay continental and state debts at par.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-bank"/></svg><div><div class="nm">Build the bank</div><div class="dc">A chartered national bank to discount and lend.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-customs-house"/></svg><div><div class="nm">Tax steadily</div><div class="dc">Tariffs and excise — the federal revenue stream.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-route"/></svg><div><div class="nm">Move the goods</div><div class="dc">Post roads, turnpikes, canals, coastwise shipping.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-manufactory"/></svg><div><div class="nm">Industrialize</div><div class="dc">Bounties and protection for nascent manufactures.</div></div></div>
+    <div class="pillar"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-armory-shipyard"/></svg><div><div class="nm">Defend the state</div><div class="dc">Armories, shipyards, and the means of force.</div></div></div>
   </div>
 </div>
 <div class="primer-foot">
@@ -1180,8 +1183,8 @@ const TIERS = [
    HELPERS
    ===================================================================== */
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
-function svgUse(id) { return `<svg viewBox="0 0 24 24"><use href="#${id}"/></svg>`; }
-function svgUseRaw(id) { return `<svg viewBox="0 0 200 200"><use href="#${id}"/></svg>`; }
+function svgUse(id) { return `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#${id}"/></svg>`; }
+function svgUseRaw(id) { return `<svg aria-hidden="true" focusable="false" viewBox="0 0 200 200"><use href="#${id}"/></svg>`; }
 function pad(n) { return String(n).padStart(2,'0'); }
 function fmt$(n) { return '$' + n.toLocaleString('en-US'); }
 function fmtDelta(n) { return n > 0 ? '+' + n : String(n); }
@@ -1240,7 +1243,7 @@ function renderCenter() {
   center.appendChild(head);
   const mid = el('div', 'c-mid');
   const tracks = el('div', 'tracks');
-  tracks.innerHTML = `<div class="panel-head"><h3>Shared Tracks</h3><span class="note">cap 12 · tracks affect everyone</span></div>`;
+  tracks.innerHTML = `<div class="panel-head"><h2>Shared Tracks</h2><span class="note">cap 12 · tracks affect everyone</span></div>`;
   function trackEl(klass, labelText, iconId, start) {
     const t = el('div', 'track ' + klass);
     const scale = el('div', 'scale');
@@ -1260,7 +1263,7 @@ function renderCenter() {
   tracks.appendChild(trackEl('t-indust', 'Industrial Capacity', 'icon-manufactory', 1));
   mid.appendChild(tracks);
   const acts = el('div', 'acts-list');
-  let actsHTML = `<h3>Acts of Congress · Lap Order</h3><ol>`;
+  let actsHTML = `<h2>Acts of Congress · Lap Order</h2><ol>`;
   ACTS.forEach((a, i) => { actsHTML += `<li><span class="n">${i+1}</span>${svgUse(a.icon)}<span class="name">${a.name}</span></li>`; });
   actsHTML += `</ol>`;
   acts.innerHTML = actsHTML;
@@ -1268,7 +1271,7 @@ function renderCenter() {
   center.appendChild(mid);
   const foot = el('div', 'c-foot');
   const laps = el('div', 'laps');
-  let lapHTML = `<h3>Lap Tracker</h3><div class="row">`;
+  let lapHTML = `<h2>Lap Tracker</h2><div class="row">`;
   for (let i = 1; i <= 7; i++) lapHTML += `<div class="cell"><span class="small">L</span>${i}</div>`;
   lapHTML += `</div>`;
   laps.innerHTML = lapHTML;
@@ -1306,11 +1309,14 @@ function renderProperty(p) {
     <div class="pay">
       <div class="pay-head"><span>Payment</span><span class="legend">TN per landing</span></div>
       <table>
-        <tr class="base"><td class="tier">Base</td><td class="val">${fmt$(base)}</td></tr>
-        <tr class="fullset"><td class="tier">Full Set <span class="sub">×2</span></td><td class="val">${fmt$(full)}</td></tr>
-        <tr><td class="tier">Tier I <span class="sub">+${fmt$(p.up)}</span></td><td class="val">${fmt$(t1)}</td></tr>
-        <tr><td class="tier">Tier II <span class="sub">+${fmt$(p.up)}</span></td><td class="val">${fmt$(t2)}</td></tr>
-        <tr><td class="tier">Tier III <span class="sub">+${fmt$(p.up)}</span></td><td class="val">${fmt$(t3)}</td></tr>
+        <thead class="sr-only"><tr><th scope="col">Tier</th><th scope="col">Payment</th></tr></thead>
+        <tbody>
+          <tr class="base"><th scope="row" class="tier">Base</th><td class="val">${fmt$(base)}</td></tr>
+          <tr class="fullset"><th scope="row" class="tier">Full Set <span class="sub">×2</span></th><td class="val">${fmt$(full)}</td></tr>
+          <tr><th scope="row" class="tier">Tier I <span class="sub">+${fmt$(p.up)}</span></th><td class="val">${fmt$(t1)}</td></tr>
+          <tr><th scope="row" class="tier">Tier II <span class="sub">+${fmt$(p.up)}</span></th><td class="val">${fmt$(t2)}</td></tr>
+          <tr><th scope="row" class="tier">Tier III <span class="sub">+${fmt$(p.up)}</span></th><td class="val">${fmt$(t3)}</td></tr>
+        </tbody>
       </table>
     </div>
     <div class="foot">
@@ -1479,7 +1485,7 @@ function renderRole(r) {
     <div class="head"><span>Role</span><span class="num">No. ${pad(r.id)}</span></div>
     <div class="title"><div class="name">${r.name}</div><div class="crest">${svgUse(r.icon)}</div></div>
     <div class="body"><span class="specialty-label">${r.specialty}</span><p class="ability">${r.ability}</p></div>
-    <div class="reminders"><h3>Universal</h3><ul>${REMINDERS.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+    <div class="reminders"><h2>Universal</h2><ul>${REMINDERS.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div class="foot"><span class="code">RL-${pad(r.id)}</span><span>Sovereign · The Hamilton System</span></div>`;
   return c;
 }
@@ -1574,7 +1580,7 @@ function sheetCover() {
     <p class="cover-sub">A prototype pack for the browser and the printer. Twenty-eight <strong>asset cards</strong> — 22 Property cards, 4 Routes, 2 Institutions — plus two event decks, seven Acts of Congress, four player roles, three shared tracks, six denominations of play money, and the tokens that knit them together. Thirty-four US Letter sheets.</p>
     <div class="cover-cols">
       <div>
-        <h3>Print when you want it · digital when you don't</h3>
+        <h2>Print when you want it · digital when you don't</h2>
         <ul>
           <li>Paper: <strong>US Letter</strong>, 60 lb cardstock when printing.</li>
           <li>Scale: <strong>100 %</strong>. Margins: minimum.</li>
@@ -1583,7 +1589,7 @@ function sheetCover() {
           <li>Grayscale-safe: every system has a unique pattern.</li>
           <li>Card backs are <strong>optional</strong> — sheets 30 – 34, one design per deck.</li>
         </ul>
-        <h3 style="margin-top:14px">Bill of materials</h3>
+        <h2 style="margin-top:14px">Bill of materials</h2>
         <ul>
           <li><strong>1 board</strong> · 17 in × 17 in (4 tiles, plus digital overview)</li>
           <li><strong>22 Property cards</strong> · <strong>4 Routes</strong> · <strong>2 Institutions</strong> — 28 total asset cards · plus 8 system reference cards</li>
@@ -1595,10 +1601,10 @@ function sheetCover() {
         </ul>
       </div>
       <div>
-        <h3>System legend</h3>
+        <h2>System legend</h2>
         <div class="legend-grid" id="cover-legend"></div>
         <p style="font-family:var(--mono);font-size:9px;opacity:.8;margin-top:6px">Routes &amp; Institutions share an ink-on-parchment band — the icon does the categorical work.</p>
-        <h3 style="margin-top:14px">Setup at a glance</h3>
+        <h2 style="margin-top:14px">Setup at a glance</h2>
         <ul>
           <li>Deal <strong>1 500 TN</strong> to each of <strong>3 – 4 players</strong>.</li>
           <li>Place Credit at <strong>5</strong>, Resistance at <strong>2</strong>, Capacity at <strong>1</strong>.</li>
@@ -1847,7 +1853,9 @@ if (toc) {
     ['Sheet 29','Historical primer','1 page'],
     ['Sheets 30 – 34','Optional card backs · 5 distinct designs','print as needed'],
   ];
-  toc.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  toc.innerHTML = '<thead><tr><th scope="col">Sheets</th><th scope="col">Contents</th><th scope="col">Notes</th></tr></thead><tbody>'
+    + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')
+    + '</tbody>';
 }
 
 /* =====================================================================
@@ -1873,6 +1881,7 @@ if (toc) {
 
   const nav = document.createElement('nav');
   nav.className = 'digital-nav';
+  nav.setAttribute('aria-label', 'Board game section navigation');
   nav.innerHTML = `
     <div class="dn-head">
       <div class="dn-eyebrow">Digital Review Mode</div>
