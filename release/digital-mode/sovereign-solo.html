@@ -441,8 +441,8 @@ input[type="number"], input[type="text"], textarea { color:var(--ink); -webkit-t
 .ledger .row.row-rebellion .actor { color:#F2E8D0; font-weight:800; letter-spacing:.14em; }
 .ledger .row.row-rebellion .stamp { color:#D8CCB4; opacity:1; }
 
-/* Subtle stripes for track changes to distinguish from events */
-.ledger .row.track { opacity:.92; }
+/* Subtle stripes for track changes to distinguish from events (keep opacity:1 for WCAG 1.4.3) */
+.ledger .row.track { opacity:1; }
 
 /* ---- Tracks panel: warning band shading on Credit ≤ 4 zone + critical at 0 ---- */
 .tracks-panel .t-row.credit .scale .tk[data-pos="0"] { background:#1A1612; color:#F2E8D0; font-weight:700; }
@@ -613,8 +613,8 @@ body { background:#221E1A; }
 /* Route spaces: dashed crawl */
 .board-cell.route .nm { text-transform:uppercase; font-family:var(--ui); font-size:7px; letter-spacing:.12em; }
 
-/* Tax / Speculation Scandal: clear danger flag */
-.board-cell.tax { background:rgba(200,57,46,.06); }
+/* Tax / Speculation Scandal: opaque tinted parchment surface (WCAG 1.4.3 >= 5.8:1 over board-grid) */
+.board-cell.tax { background:#F5E6DC; }
 .board-cell.tax .nm { color:var(--severity-warning); font-weight:700; }
 
 /* Owner tokens + tier glyphs — non-color-only differentiation */
@@ -723,7 +723,7 @@ body { background:#221E1A; }
 .ledger .row .stamp { font-size:9px; }
 .ledger .row .actor { font-size:9.5px; }
 .ledger .row.track .actor { font-weight:800; }
-.ledger .row.cash .actor::after { content:" ₸"; color:var(--foil); opacity:.7; }
+.ledger .row.cash .actor::after { content:" ₸"; color:var(--foil); opacity:1; }
 .ledger .row.event { box-shadow:inset 2px 0 0 var(--highlight); }
 .ledger .row.row-credit-crisis { box-shadow:inset 3px 0 0 var(--highlight); }
 .ledger .row.row-default { box-shadow:inset 3px 0 0 var(--severity-warning); }
@@ -1460,7 +1460,7 @@ html, body { font-size:15px; }
 }
 .vision-strip .vs-progress .met { color:var(--severity-pass); font-weight:700; }
 .vision-strip .vs-progress .unmet { color:var(--neutral); opacity:.78; }
-.vision-strip .vs-progress .sep { color:var(--rule); padding:0 5px; }
+.vision-strip .vs-progress .sep { color:var(--ink-muted); padding:0 5px; }
 .vision-strip.achieved {
   background:linear-gradient(90deg, var(--foil) 0%, var(--parchment-2) 12%);
   box-shadow:inset 0 0 0 1px var(--foil);
@@ -2042,12 +2042,12 @@ html, body { font-size:15px; }
 }
 
 /* =====================================================================
-   DIM-DURING-DECISION — quiet side panels when human action is pending
+   DIM-DURING-DECISION — keep full contrast (opacity:1) across side panels & ledger
    ===================================================================== */
-body.decision-active .panel-pane { opacity:.72; transition:opacity 200ms ease; }
-body.decision-active .panel-pane:hover { opacity:.95; }
-body.decision-active .ledger-pane { opacity:.62; transition:opacity 200ms ease; }
-body.decision-active .ledger-pane:hover { opacity:.92; }
+body.decision-active .panel-pane { opacity:1; transition:opacity 200ms ease; }
+body.decision-active .panel-pane:hover { opacity:1; }
+body.decision-active .ledger-pane { opacity:1; transition:opacity 200ms ease; }
+body.decision-active .ledger-pane:hover { opacity:1; }
 
 /* =====================================================================
    WELCOME FLOW — three steps replacing the old single orient overlay
@@ -2201,7 +2201,7 @@ body.designer-mode::after {
    LEDGER as SECONDARY surface — quieter by default, expand on toggle
    ===================================================================== */
 .ledger-pane { transition:opacity 200ms ease, max-height 280ms ease; }
-body:not(.ledger-expanded) .ledger { opacity:.88; }
+body:not(.ledger-expanded) .ledger { opacity:1; }
 body.ledger-expanded .ledger-pane { opacity:1; }
 body.ledger-expanded .ledger { opacity:1; }
 .ledger .head { gap:8px; }
@@ -2368,24 +2368,24 @@ body:not(.designer-mode) #seedPill { display:none; }
 .controls .game-menu summary::marker { content:""; }
 .controls .game-menu summary:hover { background:var(--ink); color:var(--parchment); }
 .controls .game-menu[open] > summary { background:var(--ink); color:var(--parchment); }
-.controls .game-menu[open] > button {
-  display:block !important;
-  position:absolute; right:0; min-width:140px;
-  font-family:var(--ui); font-size:10.5px; letter-spacing:.12em;
-  text-transform:uppercase; font-weight:700;
-  padding:8px 14px; border:1px solid var(--ink); border-top:0;
-  background:var(--parchment); color:var(--ink); text-align:left;
+.controls .game-menu-panel { display:none; }
+.controls .game-menu[open] > .game-menu-panel {
+  display:flex; flex-direction:column;
+  position:absolute; top:calc(100% + 2px); right:0; min-width:210px;
+  border:1px solid var(--ink);
+  background:var(--parchment); color:var(--ink);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
   z-index:50;
 }
-.controls .game-menu[open] > button:nth-of-type(1) { top:30px; }
-.controls .game-menu[open] > button:nth-of-type(2) { top:62px; }
-.controls .game-menu[open] > button:nth-of-type(3) { top:94px; }
-.controls .game-menu[open] > button:nth-of-type(4) { top:126px; }
-.controls .game-menu[open] > button:nth-of-type(5) { top:158px; }
-.controls .game-menu[open] > button:nth-of-type(6) { top:190px; }
-.controls .game-menu[open] > button:nth-of-type(7) { top:222px; }
-.controls .game-menu[open] > button:nth-of-type(8) { top:254px; }
-.controls .game-menu[open] > button:hover { background:var(--ink); color:var(--parchment); }
+.controls .game-menu[open] .game-menu-panel > button {
+  display:block; width:100%; position:static;
+  font-family:var(--ui); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; font-weight:700;
+  padding:8px 14px; border:0; border-bottom:1px solid var(--rule-soft);
+  background:var(--parchment); color:var(--ink); text-align:left;
+}
+.controls .game-menu[open] .game-menu-panel > button.hidden { display:none !important; }
+.controls .game-menu[open] .game-menu-panel > button:hover { background:var(--ink); color:var(--parchment); }
 
 .controls .narr-cycle {
   font-family:var(--ui); font-size:10px; letter-spacing:.14em;
@@ -2445,6 +2445,8 @@ body.dark-mode .board-cell {
   color: var(--ink);
 }
 body.dark-mode .board-cell .nm { color: var(--ink); }
+body.dark-mode .board-cell.tax { background: #2C1F1C; }
+body.dark-mode .board-cell.tax .nm { color: var(--severity-warning); }
 body.dark-mode .panel { background: var(--parchment-2); color: var(--ink); }
 body.dark-mode .ledger { background: var(--parchment-2); color: var(--ink); }
 body.dark-mode .controls-bar,
@@ -2780,7 +2782,12 @@ body.sidebar-collapsed .sidebar-toggle:hover { animation:none; }
 #juiceCeremony.juice-cer-active { animation: juice-ceremony-pulse 1.1s ease-in-out 1; }
 
 /* --- D. Settings: SPEED + sound, folded into the Game ▾ menu. --- */
-.game-menu .juice-settings { border-top:1px solid var(--rule-hair, rgba(26,22,18,.14)); margin-top:4px; padding-top:6px; }
+.game-menu .juice-settings {
+  border-top:1px solid var(--ink);
+  margin-top:0;
+  padding:8px 10px 10px;
+  background:var(--parchment-2);
+}
 .game-menu .juice-settings .js-label {
   display:block; font-family:var(--ui); font-size:9px; letter-spacing:.16em;
   text-transform:uppercase; color:var(--ink-muted); opacity:1; margin:4px 2px 3px;
@@ -2858,14 +2865,16 @@ body.sidebar-collapsed .sidebar-toggle:hover { animation:none; }
       <button id="btnNarrCycle" class="narr-cycle" title="Cycle narration: On → Minimal → Off">Narr: On</button>
       <details class="game-menu">
         <summary title="Game options">Game ▾</summary>
-        <button id="btnSwiftStart" title="Replay the guided 1790 Funding Debate opening">Swift-Start tutorial</button>
-        <button id="btnLedgerMenu" title="Open the Chronicler's Ledger">Chronicler’s Ledger</button>
-        <button id="btnSave" title="Save your game">Save</button>
-        <button id="btnLoad" title="Load a saved game">Load</button>
-        <button id="btnReplay" class="hidden" title="Replay this game">Replay</button>
-        <button id="btnBatch" title="Balance Sweep">Balance Sweep</button>
-        <button id="btnNewSeed">New game</button>
-        <button id="btnReset">Restart</button>
+        <div class="game-menu-panel">
+          <button id="btnSwiftStart" title="Replay the guided 1790 Funding Debate opening">Swift-Start tutorial</button>
+          <button id="btnLedgerMenu" title="Open the Chronicler's Ledger">Chronicler’s Ledger</button>
+          <button id="btnSave" title="Save your game">Save</button>
+          <button id="btnLoad" title="Load a saved game">Load</button>
+          <button id="btnReplay" class="hidden" title="Replay this game">Replay</button>
+          <button id="btnBatch" title="Balance Sweep">Balance Sweep</button>
+          <button id="btnNewSeed">New game</button>
+          <button id="btnReset">Restart</button>
+        </div>
       </details>
       <!-- v1.4 fix (A3-001): removed dead `hidden-old` duplicate control block.
            It duplicated id="btnSave/btnLoad/btnReplay/btnBatch/btnNewSeed/btnReset"
@@ -4876,7 +4885,7 @@ function fireChronicler(key, opts) {
   /* v1.5 Tier B — Act-pass / Act-fail Chronicler banners carry a "Learn more"
      affordance into the matching Act history (Section 3). Presentation only. */
   const learnKey = (typeof CHRONICLER_LEARN_MORE !== 'undefined') ? CHRONICLER_LEARN_MORE[key] : null;
-  pushToast({ cls:'chronicler', eyebrow:'The Chronicler', title: entry.title, body: bodyHtml, learnKey: (learnKey && LEARN_MORE[learnKey]) ? learnKey : null });
+  pushToast({ cls:'chronicler', eyebrow:'The Chronicler', title: entry.title, body: bodyHtml, bodyHtml: true, learnKey: (learnKey && LEARN_MORE[learnKey]) ? learnKey : null });
   /* Also stamp the ledger for the replay record */
   if (STATE && STATE.ledger) {
     STATE.ledger.push({ actor:'Chronicler', event:'CHRONICLER', detail: entry.title, cls:'event', lap, turn: STATE.turnIndex });
@@ -6772,6 +6781,34 @@ function scorePlayer(s, pIdx) {
 /* =====================================================================
    RENDER
    ===================================================================== */
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+const ALLOWED_GLYPHS = new Set(['§', '★', '⚖', '⚓', '⚙', '⚔', '⚜', '♛']);
+const VALID_ROLE_LABELS = new Set([
+  'Treasury Architect',
+  'Treasury / Finance',
+  'Merchant / Infrastructure',
+  'Manufacturer / Industry',
+]);
+function sanitizeRosterName(val, fallback) {
+  if (typeof val !== 'string') return fallback;
+  const clean = val.replace(/[\x00-\x1f\x7f]/g, '').trim().slice(0, 48);
+  return clean || fallback;
+}
+function sanitizeRosterRole(val, fallback) {
+  if (typeof val === 'string' && VALID_ROLE_LABELS.has(val.trim())) return val.trim();
+  return fallback;
+}
+function sanitizeRosterGlyph(val, fallback) {
+  if (typeof val === 'string' && ALLOWED_GLYPHS.has(val)) return val;
+  return fallback;
+}
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 function spaceCoord(num) {
   if (num === 0)  return [10, 10];
@@ -6847,7 +6884,9 @@ function applyOwnership() {
       /* v0.18 human playability rebuild — replace plain dot with a sigil/initial badge */
       const mark = el('div', 'owner-mark');
       const glyph = idx === 0 ? (p.glyph || '§') : (p.name?.[0] || ['Y','H','M'][idx]);
-      mark.innerHTML = '<span>' + glyph + '</span>';
+      const markSpan = document.createElement('span');
+      markSpan.textContent = glyph;
+      mark.appendChild(markSpan);
       cell.appendChild(mark);
       if (a.tier > 0) cell.appendChild(el('div', 'tier', 'I'.repeat(a.tier)));
     });
@@ -6860,7 +6899,9 @@ function applyOwnership() {
     if (tw) {
       const t = el('div', 'tok p' + idx + (STATE.activePlayerIndex === idx ? ' active-pawn' : ''));
       const glyph = idx === 0 ? (p.glyph || '§') : (p.name?.[0] || ['Y','H','M'][idx]);
-      t.innerHTML = '<span>' + glyph + '</span>';
+      const tokSpan = document.createElement('span');
+      tokSpan.textContent = glyph;
+      t.appendChild(tokSpan);
       tw.appendChild(t);
     }
   });
@@ -6895,7 +6936,7 @@ function renderTreasury() {
   const root = document.getElementById('treasuryHoldings');
   root.innerHTML = '';
   if (p.ownedAssets.length === 0) {
-    root.innerHTML = '<p style="font-family:var(--display);font-style:italic;font-size:11px;opacity:.6;margin-top:6px">No assets owned yet.</p>';
+    root.innerHTML = '<p style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted);margin-top:6px">No assets owned yet.</p>';
     return;
   }
   p.ownedAssets.forEach(a => {
@@ -6927,11 +6968,11 @@ function renderOpponents() {
     const card = el('div', 'opp-card p' + i + (active ? ' active-opp' : ''));
     const holdings = p.ownedAssets.map(a => SPACES[a.spaceNum].name + (a.tier > 0 ? ' (T'+'I'.repeat(a.tier)+')' : '')).join(', ') || '(none)';
     card.innerHTML = `
-      <div class="head"><span class="nm">${p.name}</span><span class="pdot"></span></div>
-      <div class="pl">${profile.label}</div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:3px"><span class="cash">$${p.cash.toLocaleString('en-US')}</span><span style="font-family:var(--mono);font-size:9px;opacity:.7">Inf est. ${scorePlayer(STATE, i).total}</span></div>
-      <div class="holdings"><strong>Holds:</strong> ${holdings}</div>
-      <div class="strategy">${profile.strategy}</div>`;
+      <div class="head"><span class="nm">${escHtml(p.name)}</span><span class="pdot"></span></div>
+      <div class="pl">${escHtml(profile.label)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:3px"><span class="cash">$${p.cash.toLocaleString('en-US')}</span><span style="font-family:var(--mono);font-size:9px;color:var(--ink-muted)">Inf est. ${scorePlayer(STATE, i).total}</span></div>
+      <div class="holdings"><strong>Holds:</strong> ${escHtml(holdings)}</div>
+      <div class="strategy">${escHtml(profile.strategy)}</div>`;
     root.appendChild(card);
   }
 }
@@ -6956,7 +6997,7 @@ function renderTracks() {
     html += '<div class="scale">';
     for (let i = 0; i <= 12; i++) html += '<div class="tk' + (i%3===0?' major':'') + (i===v?' marker':'') + '" data-pos="' + i + '">' + i + '</div>';
     html += '</div>';
-    html += '<div class="reason">Reason: ' + STATE.tracks[t.key].lastReason + '</div>';
+    html += '<div class="reason">Reason: ' + escHtml(STATE.tracks[t.key].lastReason) + '</div>';
     /* Crisis tag: visible chip when warning band entered or sticky flag set (Credit Crisis already fired) */
     if (t.key === 'credit' && v <= 4 && v > 0) html += '<span class="crisis-tag warning">⚠ Credit Crisis zone</span> ';
     if (t.key === 'credit' && v === 0) html += '<span class="crisis-tag warning">⚠ Default</span> ';
@@ -7016,7 +7057,7 @@ function renderActs() {
       const ballotCls = v === 'yes' ? 'yes' : v === 'no' ? 'no' : 'pending';
       html += `<div class="vote-row p${i} ${pending ? 'pending' : ''}">
         <span class="pdot"></span>
-        <div><span class="who">${p.name}</span><span class="reason">${reason}</span></div>
+        <div><span class="who">${escHtml(p.name)}</span><span class="reason">${escHtml(reason)}</span></div>
         <span class="ballot ${ballotCls}">${ballot}</span>
       </div>`;
     });
@@ -7025,10 +7066,10 @@ function renderActs() {
       html += '<div class="you-vote"><button class="primary" onclick="humanVote(\'yes\')">✓ Vote YES</button><button onclick="humanVote(\'no\')">✕ Vote NO</button></div>';
     }
   } else {
-    html += '<p style="font-family:var(--display);font-style:italic;font-size:11px;opacity:.6">No Act currently in vote.</p>';
+    html += '<p style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted)">No Act currently in vote.</p>';
   }
   html += '<div class="passed-tray"><div class="lbl">Passed Acts — face-up tray</div><div class="tray-row">';
-  if (STATE.acts.passed.length === 0) html += '<span style="font-family:var(--mono);font-size:9px;opacity:.5">(none yet)</span>';
+  if (STATE.acts.passed.length === 0) html += '<span style="font-family:var(--mono);font-size:9px;color:var(--ink-muted)">(none yet)</span>';
   else STATE.acts.passed.forEach(p => { const a = ACTS.find(x => x.id === p.actId); html += `<div class="slot"><span class="roman">${a.roman}</span>${a.name}</div>`; });
   html += '</div></div>';
   root.innerHTML = html;
@@ -7108,12 +7149,12 @@ function renderCardDrawer() {
     if (card.choices) actions = card.choices.map((c, i) => `<button class="primary" onclick="dispatch({type:'RESOLVE_CARD_CHOICE', choiceIndex: ${i}})">${c.label}</button>`).join('');
     else actions = `<button class="primary" onclick="dispatch({type:'RESOLVE_CARD'})">Resolve effect</button>`;
   } else {
-    actions = `<em style="font-family:var(--display);font-size:11px;opacity:.7">Opponent resolving automatically…</em>`;
+    actions = `<em style="font-family:var(--display);font-size:11px;color:var(--ink-muted)">Opponent resolving automatically…</em>`;
   }
   root.innerHTML = `
     <div class="drawer-card" data-deck="${deck}">
       <div class="band" style="background:${bandColor}"><span>${deckLabel}</span><span>№ ${String(card.id).padStart(2,'0')}</span></div>
-      <div style="font-family:var(--ui);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:4px;opacity:.7">Drawn by ${drawnBy}</div>
+      <div style="font-family:var(--ui);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:4px;color:var(--ink-muted)">Drawn by ${escHtml(drawnBy)}</div>
       <div class="nm">${card.name}</div>
       <div class="effect">${card.effectText}</div>
       <div class="outcomes">${chips}</div>
@@ -7133,7 +7174,7 @@ function renderAuction() {
   const root = document.getElementById('auctionBody');
   let bidRows = '';
   a.bids.forEach(b => {
-    bidRows += `<div class="bid-row p${b.playerIndex}"><span class="pdot"></span><span class="who">${STATE.players[b.playerIndex].name}</span><span class="amt">${b.amount === 0 ? 'PASS' : '$' + b.amount}</span><span class="reason">${b.reason}</span></div>`;
+    bidRows += `<div class="bid-row p${b.playerIndex}"><span class="pdot"></span><span class="who">${escHtml(STATE.players[b.playerIndex].name)}</span><span class="amt">${b.amount === 0 ? 'PASS' : '$' + b.amount}</span><span class="reason">${escHtml(b.reason)}</span></div>`;
   });
   const myTurn = a.bidsRemaining.length > 0 && a.bidsRemaining[0] === 0;
   const me = STATE.players[0];
@@ -7146,18 +7187,18 @@ function renderAuction() {
         <button class="primary" onclick="submitHumanBid()">Place bid</button>
         <button onclick="submitHumanPass()">Pass</button>
       </div>
-      <p style="font-family:var(--mono);font-size:9px;opacity:.7;margin-top:4px">min next bid: $${minBid} · your cash: $${me.cash.toLocaleString('en-US')}</p>`;
+      <p style="font-family:var(--mono);font-size:9px;color:var(--ink-muted);margin-top:4px">min next bid: $${minBid} · your cash: $${me.cash.toLocaleString('en-US')}</p>`;
   } else if (a.bidsRemaining.length > 0) {
-    humanForm = `<em style="font-family:var(--display);font-size:11px;opacity:.7">Waiting on ${STATE.players[a.bidsRemaining[0]].name}…</em>`;
+    humanForm = `<em style="font-family:var(--display);font-size:11px;color:var(--ink-muted)">Waiting on ${escHtml(STATE.players[a.bidsRemaining[0]].name)}…</em>`;
   }
   root.innerHTML = `
     <div class="auction-card">
       <div class="band" style="background:var(--internal-improvements)"><span>Auction</span><span>${String(a.spaceNum).padStart(2,'0')}</span></div>
       <div class="nm">${sp.name}</div>
-      <div style="font-family:var(--display);font-style:italic;font-size:10px;margin-top:4px">List cost $${asset.cost} · auction triggered by ${STATE.players[a.declinerIdx].name}</div>
+      <div style="font-family:var(--display);font-style:italic;font-size:10px;margin-top:4px">List cost $${asset.cost} · auction triggered by ${escHtml(STATE.players[a.declinerIdx].name)}</div>
     </div>
-    <div class="bid-list">${bidRows || '<em style="font-family:var(--display);font-size:11px;opacity:.7">No bids yet.</em>'}</div>
-    <div class="high-bid">High bid: ${a.highBid > 0 ? '$' + a.highBid + ' (' + STATE.players[a.highBidder].name + ')' : '— no bids yet —'}</div>
+    <div class="bid-list">${bidRows || '<em style="font-family:var(--display);font-size:11px;color:var(--ink-muted)">No bids yet.</em>'}</div>
+    <div class="high-bid">High bid: ${a.highBid > 0 ? '$' + a.highBid + ' (' + escHtml(STATE.players[a.highBidder].name) + ')' : '— no bids yet —'}</div>
     ${humanForm}`;
 }
 
@@ -7170,21 +7211,64 @@ function submitHumanBid() {
 }
 function submitHumanPass() { dispatch({ type:'AUCTION_BID', playerIndex: 0, amount: 0, reason: 'human pass' }); }
 
+function buildLedgerRowEl(row, entryNum) {
+  const stamp = 'L' + row.lap + '·T' + row.turn + '·#' + entryNum;
+  /* v0.18 polished — failure-tier emphasis classes (display-only; event identifiers preserved) */
+  let extraCls = '';
+  if (row.event === 'CREDIT_CRISIS') extraCls = ' row-credit-crisis';
+  else if (row.event === 'DEFAULT') extraCls = ' row-default';
+  else if (row.event === 'REBELLION') extraCls = ' row-rebellion';
+  const r = document.createElement('div');
+  r.className = 'row ' + (row.cls || '') + extraCls;
+  const sStamp = document.createElement('span');
+  sStamp.className = 'stamp';
+  sStamp.textContent = stamp;
+  const sActor = document.createElement('span');
+  sActor.className = 'actor';
+  sActor.textContent = row.actor + ' · ' + row.event;
+  const sDetail = document.createElement('span');
+  sDetail.textContent = row.detail == null ? '' : String(row.detail);
+  r.appendChild(sStamp);
+  r.appendChild(sActor);
+  r.appendChild(sDetail);
+  return r;
+}
+
 function renderLedger() {
   const root = document.getElementById('ledgerRows');
-  root.innerHTML = '';
-  STATE.ledger.slice().reverse().forEach((row, i) => {
-    const stamp = 'L' + row.lap + '·T' + row.turn + '·#' + (STATE.ledger.length - i);
-    /* v0.18 polished — failure-tier emphasis classes (display-only; event identifiers preserved) */
-    let extraCls = '';
-    if (row.event === 'CREDIT_CRISIS') extraCls = ' row-credit-crisis';
-    else if (row.event === 'DEFAULT') extraCls = ' row-default';
-    else if (row.event === 'REBELLION') extraCls = ' row-rebellion';
-    const r = el('div', 'row ' + (row.cls || '') + extraCls);
-    r.innerHTML = `<span class="stamp">${stamp}</span><span class="actor">${row.actor} · ${row.event}</span><span>${row.detail}</span>`;
-    root.appendChild(r);
-  });
-  document.getElementById('ledgerCount').textContent = STATE.ledger.length + ' entries';
+  const ledger = STATE.ledger;
+  const total = ledger.length;
+  const prevCount = root._ledgerRenderedCount || 0;
+  const canAppend = prevCount > 0
+    && total >= prevCount
+    && root.childElementCount === prevCount
+    && ledger[0] === root._ledgerFirstRow
+    && ledger[prevCount - 1] === root._ledgerLastRow;
+
+  if (canAppend) {
+    if (total > prevCount) {
+      const frag = document.createDocumentFragment();
+      for (let idx = total - 1; idx >= prevCount; idx--) {
+        frag.appendChild(buildLedgerRowEl(ledger[idx], idx + 1));
+      }
+      root.insertBefore(frag, root.firstChild);
+      root._ledgerRenderedCount = total;
+      root._ledgerLastRow = ledger[total - 1];
+    }
+  } else {
+    root.textContent = '';
+    if (total > 0) {
+      const frag = document.createDocumentFragment();
+      for (let idx = total - 1; idx >= 0; idx--) {
+        frag.appendChild(buildLedgerRowEl(ledger[idx], idx + 1));
+      }
+      root.appendChild(frag);
+    }
+    root._ledgerRenderedCount = total;
+    root._ledgerFirstRow = total > 0 ? ledger[0] : null;
+    root._ledgerLastRow = total > 0 ? ledger[total - 1] : null;
+  }
+  document.getElementById('ledgerCount').textContent = total + ' entries';
 }
 
 /* =====================================================================
@@ -7245,7 +7329,16 @@ function renderDepthStrip(bar) {
                          '<div class="hc-effect">' + (card.effectText || '').replace(/<[^>]+>/g, '') + '</div>';
       if (canAct) {
         cardEl.title = 'Click to play ' + card.name;
+        cardEl.setAttribute('role', 'button');
+        cardEl.setAttribute('tabindex', '0');
+        cardEl.setAttribute('aria-label', 'Play ' + card.name);
         cardEl.onclick = () => dispatch({ type:'HAND_PLAY_CARD', handIdx: i });
+        cardEl.onkeydown = (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            dispatch({ type:'HAND_PLAY_CARD', handIdx: i });
+          }
+        };
       } else {
         cardEl.style.opacity = '.55';
         cardEl.style.cursor = 'default';
@@ -7657,10 +7750,10 @@ function renderControls() {
          brightens to foil when one circuit from victory. */
       const circuitBadge = '<div class="pos-circuits" title="Board circuits completed">'
         + 'Circuits <span class="v">' + circuitsDone + ' / ' + target + '</span></div>';
-      row.innerHTML = '<div class="pos-tok"><span>' + glyph + '</span></div>' +
+      row.innerHTML = '<div class="pos-tok"><span>' + escHtml(glyph) + '</span></div>' +
                       '<div>' +
-                        '<div class="pos-name">' + p.name + '</div>' +
-                        '<div class="pos-space">' + where + '</div>' +
+                        '<div class="pos-name">' + escHtml(p.name) + '</div>' +
+                        '<div class="pos-space">' + escHtml(where) + '</div>' +
                         '<div class="pos-cash">' + p.cash.toLocaleString('en-US') + ' \u00b7 <span class="pos-ip">' + ip + ' IP</span></div>' +
                         circuitBadge +
                       '</div>';
@@ -7693,7 +7786,7 @@ function renderControls() {
         html += ' · <span class="ss-gap">' + (margin > 0 ? 'leading by ' + margin : 'tied for the lead') + '</span>';
       } else {
         const behind = leadIP - youIP;
-        html += ' · <span class="ss-gap">' + behind + ' behind ' + STATE.players[leadIdx].name + '</span>';
+        html += ' · <span class="ss-gap">' + behind + ' behind ' + escHtml(STATE.players[leadIdx].name) + '</span>';
       }
       ss.innerHTML = html;
       ss.title = 'Influence standings — the game is won at Final Accounting by Influence Points.';
@@ -7905,7 +7998,7 @@ function renderControls() {
     ]);
   }
   else if (phase === 'awaiting-roll' && !isHumanTurn) {
-    addBanner('Opponent turn', STATE.players[STATE.activePlayerIndex].name + ' is taking their turn…', 'The game will continue automatically.', [], { opponent:true });
+    addBanner('Opponent turn', escHtml(STATE.players[STATE.activePlayerIndex].name) + ' is taking their turn…', 'The game will continue automatically.', [], { opponent:true });
   }
   else if (phase === 'asset-decision' && isHumanTurn && STATE.pendingLanding) {
     humanDecisionPending = true;
@@ -7917,7 +8010,7 @@ function renderControls() {
     if (owned >= 0 && owned !== 0) {
       /* Landed on opponent property — rent owed (already auto-settled by reducer in this branch).
          This branch shouldn't normally hit asset-decision; defensive log only. */
-      addBanner('Landing', 'You stand on ' + sp.name + ' — owned by ' + STATE.players[owned].name + '.', '', []);
+      addBanner('Landing', 'You stand on ' + escHtml(sp.name) + ' — owned by ' + escHtml(STATE.players[owned].name) + '.', '', []);
     } else {
       const canBuy = STATE.players[0].cash >= cost;
       addBanner('Landing',
@@ -7930,7 +8023,7 @@ function renderControls() {
     }
   }
   else if (phase === 'asset-decision' && !isHumanTurn) {
-    addBanner('Opponent turn', STATE.players[STATE.activePlayerIndex].name + ' is deciding buy or decline…', '', [], { opponent:true });
+    addBanner('Opponent turn', escHtml(STATE.players[STATE.activePlayerIndex].name) + ' is deciding buy or decline…', '', [], { opponent:true });
     setTimeout(() => {
       if (STATE.phase !== 'asset-decision' || STATE.activePlayerIndex === 0) return;
       const pIdx = STATE.activePlayerIndex;
@@ -7950,7 +8043,7 @@ function renderControls() {
     ], isFirstLap ? { firstLapHint: 'Cards are historical shocks and debates. Resolve to apply the effect — most fire instantly, some send a property to auction.' } : undefined);
   }
   else if (phase === 'card-resolve' && !isHumanTurn) {
-    addBanner('Opponent turn', STATE.players[STATE.activePlayerIndex].name + ' resolves their card…', '', [], { opponent:true });
+    addBanner('Opponent turn', escHtml(STATE.players[STATE.activePlayerIndex].name) + ' resolves their card…', '', [], { opponent:true });
   }
   else if (phase === 'card-choice' && isHumanTurn && STATE.pendingCard) {
     humanDecisionPending = true;
@@ -7986,7 +8079,7 @@ function renderControls() {
       ]);
     } else {
       const bidder = STATE.players[a.bidsRemaining[0]];
-      addBanner('Auction', bidder.name + ' is considering their bid on ' + spaceName + '…', 'High bid: ' + a.highBid + ' TN.', [], { opponent:true });
+      addBanner('Auction', escHtml(bidder.name) + ' is considering their bid on ' + escHtml(spaceName) + '…', 'High bid: ' + a.highBid + ' TN.', [], { opponent:true });
     }
   }
   else if (phase === 'game-over') {
@@ -7994,14 +8087,14 @@ function renderControls() {
     const _ct = STATE.circuitTrigger;
     const eyebrow = _ct ? 'Final Accounting' : 'Thirty rounds in';
     const prompt = _ct
-      ? _ct.playerName + ' rounded the Republic for the fourth time at round ' + _ct.round + '.'
+      ? escHtml(_ct.playerName) + ' rounded the Republic for the fourth time at round ' + _ct.round + '.'
       : 'No one made it around four times. The books close anyway.';
     addBanner(eyebrow, prompt, 'Final tally posted in the report.', [
       { label:'View final report', primary:true, onClick: () => document.getElementById('endgameView')?.scrollIntoView({behavior:'smooth', block:'start'}) },
     ], { endgame:true });
   }
   else if (!isHumanTurn) {
-    addBanner('Opponent turn', STATE.players[STATE.activePlayerIndex].name + ' is taking their turn…', '', [], { opponent:true });
+    addBanner('Opponent turn', escHtml(STATE.players[STATE.activePlayerIndex].name) + ' is taking their turn…', '', [], { opponent:true });
   }
 
   /* Dim side panels during human decisions */
@@ -8088,11 +8181,11 @@ function renderEndgame() {
             : _ct.playerName + ' rounded the Republic four times — but the heaviest ledger belonged to ' + _winnerName + '.'))
     : 'After ' + HARD_CAP_ROUNDS + ' rounds, none of you had carried the Republic around four times. The strongest ledger takes the day.';
   let html = `
-    <h2>${_endTitle} <span class="surface-id">H</span></h2>
-    <div class="sub">${_endSub}</div>
+    <h2>${escHtml(_endTitle)} <span class="surface-id">H</span></h2>
+    <div class="sub">${escHtml(_endSub)}</div>
     <div class="winner">
       <div class="lbl">Winner</div>
-      <div class="nm">${STATE.players[winner.idx].name} · ${PROFILES[STATE.players[winner.idx].profile]?.label || STATE.players[winner.idx].role}</div>
+      <div class="nm">${escHtml(STATE.players[winner.idx].name)} · ${escHtml(PROFILES[STATE.players[winner.idx].profile]?.label || STATE.players[winner.idx].role)}</div>
       <div class="score">Influence ${winner.total} · cash $${STATE.players[winner.idx].cash.toLocaleString('en-US')} · ${STATE.players[winner.idx].ownedAssets.length} assets</div>
     </div>
     <div class="posture-row">
@@ -8103,7 +8196,7 @@ function renderEndgame() {
     <div class="results">`;
   STATE.players.forEach((p, i) => {
     const score = STATE.finalScores[i];
-    html += `<div class="pcol"><div class="pl">${PROFILES[p.profile]?.label || p.role}</div><h3>${p.name}</h3><table><tbody>`;
+    html += `<div class="pcol"><div class="pl">${escHtml(PROFILES[p.profile]?.label || p.role)}</div><h3>${escHtml(p.name)}</h3><table><tbody>`;
     score.breakdown.forEach(r => { html += `<tr><td>${r.label}</td><td class="n">${r.pts >= 0 ? '+' : ''}${r.pts}</td></tr>`; });
     html += `</tbody></table><div class="total">${score.total}</div></div>`;
   });
@@ -8213,7 +8306,11 @@ function getPlayerCustom() {
     role = localStorage.getItem(PLAYER_ROLE_KEY) || 'treasury';
   } catch (e) {}
   if (!ROLE_DEFS[role]) role = 'treasury';
-  return { name: name.trim() || 'You', glyph, role };
+  return {
+    name: sanitizeRosterName(name, 'You'),
+    glyph: sanitizeRosterGlyph(glyph, '§'),
+    role,
+  };
 }
 function applyPlayerCustom() {
   const { name, glyph, role } = getPlayerCustom();
@@ -8260,16 +8357,31 @@ function updatePreviewToken() {
   const role = selRole?.dataset.role || 'treasury';
   const previewYou = document.getElementById('previewYouTok');
   const previewYouName = document.getElementById('previewYouName');
-  if (previewYou) previewYou.innerHTML = '<span>' + glyph + '</span>';
+  if (previewYou) {
+    previewYou.textContent = '';
+    const sp = document.createElement('span');
+    sp.textContent = sanitizeRosterGlyph(glyph, '§');
+    previewYou.appendChild(sp);
+  }
   if (previewYouName) previewYouName.textContent = name;
   const opps = ROLE_OPPS[role] || ROLE_OPPS['treasury'];
   const o1 = document.getElementById('previewOpp1Tok');
   const o1n = document.getElementById('previewOpp1Name');
   const o2 = document.getElementById('previewOpp2Tok');
   const o2n = document.getElementById('previewOpp2Name');
-  if (o1) o1.innerHTML = '<span>' + opps[0].name[0] + '</span>';
+  if (o1) {
+    o1.textContent = '';
+    const sp1 = document.createElement('span');
+    sp1.textContent = opps[0].name[0];
+    o1.appendChild(sp1);
+  }
   if (o1n) o1n.textContent = opps[0].name;
-  if (o2) o2.innerHTML = '<span>' + opps[1].name[0] + '</span>';
+  if (o2) {
+    o2.textContent = '';
+    const sp2 = document.createElement('span');
+    sp2.textContent = opps[1].name[0];
+    o2.appendChild(sp2);
+  }
   if (o2n) o2n.textContent = opps[1].name;
 }
 function savePlayerCustom() {
@@ -8763,7 +8875,7 @@ function classifyLandingOutcome() {
       const isRoute = sp?.kind === 'route';
       const isInst = sp?.kind === 'institution';
       const kindWord = isRoute ? 'route toll' : (isInst ? 'institution payment' : 'rent');
-      text = 'You landed on <em>' + ownerPossessive + ' ' + space + '</em>. Paid <strong>' + amount + ' TN</strong> ' + kindWord + '.';
+      text = 'You landed on <em>' + escHtml(ownerPossessive) + ' ' + escHtml(space) + '</em>. Paid <strong>' + amount + ' TN</strong> ' + kindWord + '.';
       cls = 'is-paid';
     }
   } else if (ownRow) {
@@ -8891,7 +9003,7 @@ function flavorFor(playerName) {
   if (!p) return null;
   return __PROFILE_FLAVOR[p.profile] || null;
 }
-function pushToast({ cls, eyebrow, title, body, learnKey }) {
+function pushToast({ cls, eyebrow, title, body, bodyHtml, learnKey }) {
   /* v1.4.1 — narration verbosity gate. ALL toasts including Chronicler
      respect the user's Off / Minimal / On setting. Chronicler is in the
      "minimal" allowlist so it surfaces in Minimal and On modes. */
@@ -8908,12 +9020,13 @@ function pushToast({ cls, eyebrow, title, body, learnKey }) {
   /* v1.5 Tier B — opt-in "Learn more" affordance on Chronicler banners that
      map to an Act history. Reference, always available; presentation only. */
   const learnLink = (learnKey && typeof LEARN_MORE !== 'undefined' && LEARN_MORE[learnKey])
-    ? '<button type="button" class="learn-more-link" data-learn-key="' + learnKey + '">Learn more</button>'
+    ? '<button type="button" class="learn-more-link" data-learn-key="' + escHtml(learnKey) + '">Learn more</button>'
     : '';
+  const safeBody = body ? (bodyHtml ? body : escHtml(body)) : '';
   t.innerHTML = dismissBtn +
-                '<div class="toast-eyebrow">' + eyebrow + '</div>' +
-                '<div class="toast-title">' + title + '</div>' +
-                (body ? '<div class="toast-body">' + body + learnLink + '</div>' : '');
+                '<div class="toast-eyebrow">' + escHtml(eyebrow) + '</div>' +
+                '<div class="toast-title">' + escHtml(title) + '</div>' +
+                (safeBody ? '<div class="toast-body">' + safeBody + learnLink + '</div>' : '');
   if (isChron) {
     t.querySelector('.toast-dismiss').addEventListener('click', () => t.remove());
   } else {
@@ -9469,12 +9582,12 @@ function buildRepublicSummary(state) {
   /* Para 1 — verdict + headline numbers */
   const _ct = state.circuitTrigger;
   let p1 = _ct
-    ? ('At round ' + _ct.round + ', ' + _ct.playerName + ' carried the Republic around for the fourth time, and the books closed. ')
+    ? ('At round ' + _ct.round + ', ' + escHtml(_ct.playerName) + ' carried the Republic around for the fourth time, and the books closed. ')
     : ('After ' + state.lap + ' rounds, none of you had carried the Republic around four times. The books closed anyway, and the strongest ledger took the day. ');
   if (won) {
-    p1 += 'You hold the largest Influence position, with ' + score.total + ' points against ' + state.finalScores[1].total + ' for Hamilton and ' + state.finalScores[2].total + ' for Morris. ';
+    p1 += 'You hold the largest Influence position, with ' + score.total + ' points against ' + state.finalScores[1].total + ' for ' + escHtml(state.players[1].name) + ' and ' + state.finalScores[2].total + ' for ' + escHtml(state.players[2].name) + '. ';
   } else {
-    p1 += 'The largest Influence position belongs to ' + state.players[winnerIdx].name + ' with ' + state.finalScores[winnerIdx].total + ' points. You finished with ' + score.total + '. ';
+    p1 += 'The largest Influence position belongs to ' + escHtml(state.players[winnerIdx].name) + ' with ' + state.finalScores[winnerIdx].total + ' points. You finished with ' + score.total + '. ';
   }
   p1 += 'Cash on hand: $' + p.cash.toLocaleString('en-US') + '. Properties owned: ' + p.ownedAssets.length + '. Upgrades held: ' + upgraded + '. Bankrupt laps counted against you: ' + p.bankruptLaps + '.';
   paras.push(p1);
@@ -9704,9 +9817,9 @@ function loadFromPayload(payload) {
       const p = STATE.players[idx];
       if (!p || !r) return;
       if (typeof r.profile === 'string' && (r.profile === 'human' || Object.hasOwn(PROFILES, r.profile))) p.profile = r.profile;
-      if (typeof r.name === 'string' && r.name) p.name = r.name;
-      if (typeof r.role === 'string' && r.role) p.role = r.role;
-      if (typeof r.glyph === 'string' && r.glyph) p.glyph = r.glyph;
+      if (typeof r.name === 'string' && r.name) p.name = sanitizeRosterName(r.name, p.name);
+      if (typeof r.role === 'string' && r.role) p.role = sanitizeRosterRole(r.role, PROFILES[p.profile]?.label || p.role);
+      if (typeof r.glyph === 'string' && r.glyph) p.glyph = sanitizeRosterGlyph(r.glyph, p.glyph || '§');
     });
   } else {
     applyPlayerCustom();
@@ -9997,15 +10110,15 @@ function renderReplay() {
   const metaEl = document.getElementById('replayMeta');
   metaEl.innerHTML = frame.players.map((pl, i) => {
     const isActive = i === frame.activeIdx;
-    return '<div class="m" style="' + (isActive ? 'border-color:var(--highlight);border-width:1.5px' : '') + '"><div class="lbl" style="color:var(--p' + i + ')">' + pl.name + '</div><div class="v cash">$' + pl.cash.toLocaleString('en-US') + '</div><div style="font-family:var(--mono);font-size:9px;opacity:.7;margin-top:2px">' + pl.assets.length + ' assets</div></div>';
+    return '<div class="m" style="' + (isActive ? 'border-color:var(--highlight);border-width:1.5px' : '') + '"><div class="lbl" style="color:var(--p' + i + ')">' + escHtml(pl.name) + '</div><div class="v cash">$' + pl.cash.toLocaleString('en-US') + '</div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-muted);margin-top:2px">' + pl.assets.length + ' assets</div></div>';
   }).join('');
   /* Ledger to date */
   const ledger = frame.ledger;
   const ledRoot = document.getElementById('replayLedger');
   ledRoot.innerHTML = ledger.slice().reverse().map((row, i) => {
     const stamp = 'L' + row.lap + '·T' + row.turn;
-    return '<div class="row"><span class="stamp">' + stamp + '</span><span class="actor">' + row.actor + ' · ' + row.event + '</span><span>' + row.detail + '</span></div>';
-  }).join('') || '<em style="font-family:var(--display);font-style:italic;font-size:11px;opacity:.6">(empty)</em>';
+    return '<div class="row"><span class="stamp">' + escHtml(stamp) + '</span><span class="actor">' + escHtml(row.actor) + ' · ' + escHtml(row.event) + '</span><span>' + escHtml(row.detail) + '</span></div>';
+  }).join('') || '<em style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted)">(empty)</em>';
   /* Scrubber */
   const ticksEl = document.getElementById('scrubberTicks');
   const hadTickFocus = ticksEl.contains(document.activeElement);
@@ -10239,33 +10352,41 @@ function computeBalanceReport(state, decisionLog) {
     }
   }
 
-  /* Upgrade ROI — sum of upgrade spend per player + post-upgrade rent received on upgraded spaces */
+  /* Upgrade ROI — single linear O(L) pass over state.ledger with zero dynamic
+     RegExp compilations. Tracks how many upgrades each player has completed on
+     each space so post-upgrade rent matches the prior mark-counting semantics
+     exactly without O(U * L) rescans. */
   const upgradeROI = state.players.map(() => ({ spend: 0, postRent: 0, count: 0 }));
-  const upgradeMarks = []; // {pIdx, spaceName, ledgerIndex}
+  const activeUpgrades = state.players.map(() => new Map());
   for (let i = 0; i < state.ledger.length; i++) {
     const row = state.ledger[i];
-    if (row.event === 'CASH' && /^Upgrade /.test(parseCashReason(row.detail))) {
+    if (row.event !== 'CASH') continue;
+    const reason = parseCashReason(row.detail);
+    if (reason.startsWith('Upgrade ')) {
       const pIdx = playerIdxFromRow(state, row);
       if (pIdx < 0) continue;
-      const cost = -parseCashDelta(row.detail);
-      const m = parseCashReason(row.detail).match(/^Upgrade (.+?) →/);
-      if (m) {
+      const arrowIdx = reason.indexOf(' →', 8);
+      if (arrowIdx > 8) {
+        const spaceName = reason.slice(8, arrowIdx);
+        const cost = -parseCashDelta(row.detail);
         upgradeROI[pIdx].spend += cost;
         upgradeROI[pIdx].count += 1;
-        upgradeMarks.push({ pIdx, spaceName: m[1], ledgerIndex: i });
+        const playerMap = activeUpgrades[pIdx];
+        playerMap.set(spaceName, (playerMap.get(spaceName) || 0) + 1);
       }
-    }
-  }
-  for (const mark of upgradeMarks) {
-    for (let j = mark.ledgerIndex + 1; j < state.ledger.length; j++) {
-      const r = state.ledger[j];
-      if (r.event !== 'CASH') continue;
-      const pIdx = playerIdxFromRow(state, r);
-      if (pIdx !== mark.pIdx) continue;
-      const reason = parseCashReason(r.detail);
-      if (new RegExp('^Rent from .* for ' + mark.spaceName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$').test(reason)) {
-        const d = parseCashDelta(r.detail);
-        if (d > 0) upgradeROI[mark.pIdx].postRent += d;
+    } else if (reason.startsWith('Rent from ')) {
+      const pIdx = playerIdxFromRow(state, row);
+      if (pIdx < 0) continue;
+      const playerMap = activeUpgrades[pIdx];
+      if (playerMap.size === 0) continue;
+      const forIdx = reason.lastIndexOf(' for ');
+      if (forIdx >= 10) {
+        const spaceName = reason.slice(forIdx + 5);
+        const mult = playerMap.get(spaceName);
+        if (mult) {
+          const d = parseCashDelta(row.detail);
+          if (d > 0) upgradeROI[pIdx].postRent += d * mult;
+        }
       }
     }
   }
@@ -10439,13 +10560,13 @@ function balanceReportHTML(r) {
     const net = inc.collected - inc.paid;
     const bk = inc.byKind;
     return cell(p,
-      '<div class="who"><span class="pdot"></span>' + p.name + '</div>' +
-      '<div class="role">' + (PROFILES[p.profile]?.label || p.role || 'Human') + '</div>' +
+      '<div class="who"><span class="pdot"></span>' + escHtml(p.name) + '</div>' +
+      '<div class="role">' + escHtml(PROFILES[p.profile]?.label || p.role || 'Human') + '</div>' +
       '<table class="br-table"><tbody>' +
       '<tr><td class="lbl">Collected</td><td class="val pos">' + dollar(inc.collected) + '</td></tr>' +
       '<tr><td class="lbl">Paid</td><td class="val neg">' + dollar(inc.paid) + '</td></tr>' +
       '<tr><td class="lbl"><strong>Net</strong></td><td class="val ' + (net >= 0 ? 'pos' : 'neg') + '"><strong>' + fmt(net) + '</strong></td></tr>' +
-      '<tr><td colspan="2" style="padding-top:5px;opacity:.65;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase">Income sources</td></tr>' +
+      '<tr><td colspan="2" style="padding-top:5px;color:var(--ink-muted);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase">Income sources</td></tr>' +
       ['properties','routes','institutions','pass-go','cards','acts'].map(k => '<tr><td class="lbl">' + k + '</td><td class="val">' + (bk[k] ? dollar(bk[k]) : '—') + '</td></tr>').join('') +
       '</tbody></table>'
     );
@@ -10468,7 +10589,7 @@ function balanceReportHTML(r) {
   const roiRows = r.players.map((p, i) => {
     const roi = r.upgradeROI[i];
     const ratio = roi.spend === 0 ? null : (roi.postRent / roi.spend);
-    return '<tr class="p' + i + '"><td class="pdot-cell"><span class="pdot"></span></td><td>' + p.name + '</td><td class="n">' + roi.count + '</td><td class="n">' + dollar(roi.spend) + '</td><td class="n">' + dollar(roi.postRent) + '</td><td class="n">' + (ratio == null ? '—' : ratio.toFixed(2) + '×') + '</td></tr>';
+    return '<tr class="p' + i + '"><td class="pdot-cell"><span class="pdot"></span></td><td>' + escHtml(p.name) + '</td><td class="n">' + roi.count + '</td><td class="n">' + dollar(roi.spend) + '</td><td class="n">' + dollar(roi.postRent) + '</td><td class="n">' + (ratio == null ? '—' : ratio.toFixed(2) + '×') + '</td></tr>';
   }).join('');
 
   /* Act outcomes */
@@ -10483,19 +10604,19 @@ function balanceReportHTML(r) {
 
   /* Failures */
   const failureBits = [];
-  if (r.failures.bankruptcy.length) failureBits.push('<li><strong>Bankrupt laps:</strong> ' + r.failures.bankruptcy.map(b => b.player + ' · L' + b.lap).join(' · ') + '</li>');
+  if (r.failures.bankruptcy.length) failureBits.push('<li><strong>Bankrupt laps:</strong> ' + r.failures.bankruptcy.map(b => escHtml(b.player) + ' · L' + b.lap).join(' · ') + '</li>');
   if (r.failures.default.length) failureBits.push('<li><strong>Default fired:</strong> ' + r.failures.default.length + ' × (L' + r.failures.default.map(d => d.lap).join(', L') + ')</li>');
   if (r.failures.rebellion.length) failureBits.push('<li><strong>Rebellion fired:</strong> ' + r.failures.rebellion.length + ' × (L' + r.failures.rebellion.map(d => d.lap).join(', L') + ')</li>');
   if (failureBits.length === 0) failureBits.push('<li>No bankruptcies, defaults, or rebellions this game.</li>');
 
   /* Decision economy */
-  const decRows = r.players.map((p, i) => '<tr class="p' + i + '"><td class="pdot-cell"><span class="pdot"></span></td><td>' + p.name + '</td><td class="n">' + r.dispatchCounts[i] + '</td><td class="n">' + r.auctionParticipation[i] + '</td></tr>').join('');
+  const decRows = r.players.map((p, i) => '<tr class="p' + i + '"><td class="pdot-cell"><span class="pdot"></span></td><td>' + escHtml(p.name) + '</td><td class="n">' + r.dispatchCounts[i] + '</td><td class="n">' + r.auctionParticipation[i] + '</td></tr>').join('');
 
   /* Endgame margin */
   let marginStr = '';
   if (r.winnerIdx >= 0) {
     const wp = r.players[r.winnerIdx];
-    marginStr = '<p style="font-family:var(--display);font-style:italic;font-size:12px;margin:6px 0"><strong>Winner:</strong> ' + wp.name + ' · ' + wp.influence + ' Influence · margin ' + r.winnerMargin + ' over runner-up.</p>';
+    marginStr = '<p style="font-family:var(--display);font-style:italic;font-size:12px;margin:6px 0"><strong>Winner:</strong> ' + escHtml(wp.name) + ' · ' + wp.influence + ' Influence · margin ' + r.winnerMargin + ' over runner-up.</p>';
   }
 
   return [
@@ -10508,12 +10629,12 @@ function balanceReportHTML(r) {
     '</div>',
     '<div class="br-section"><h4>Income surface</h4><div class="br-grid">' + incomeCards + '</div></div>',
     '<div class="br-section"><h4>Asset timing · lap of first acquisition (and set completion)</h4>',
-      '<table class="full"><thead><tr><th>System</th>' + r.players.map(p => '<th>' + p.name + '</th>').join('') + '</tr></thead>',
+      '<table class="full"><thead><tr><th>System</th>' + r.players.map(p => '<th>' + escHtml(p.name) + '</th>').join('') + '</tr></thead>',
       '<tbody>' + sysRows + upgradeRow + '</tbody></table></div>',
     '<div class="br-section"><h4>Upgrade ROI</h4>',
       '<table class="full"><thead><tr><th></th><th>Player</th><th>Upgrades</th><th>Spend</th><th>Post-upgrade rent</th><th>Ratio</th></tr></thead>',
       '<tbody>' + roiRows + '</tbody></table>',
-      '<p style="font-family:var(--mono);font-size:9px;opacity:.7;margin-top:4px">Ratio = rent received on upgraded properties after the upgrade lap, divided by total upgrade spend.</p></div>',
+      '<p style="font-family:var(--mono);font-size:9px;color:var(--ink-muted);margin-top:4px">Ratio = rent received on upgraded properties after the upgrade lap, divided by total upgrade spend.</p></div>',
     '<div class="br-section"><h4>Act outcomes</h4>',
       '<table class="full"><thead><tr><th>Lap</th><th>Act</th><th>Outcome</th><th>Votes</th><th>Force-fee</th></tr></thead>',
       '<tbody>' + actRows + '</tbody></table></div>',
@@ -10749,7 +10870,7 @@ function batchAggregate(games, profileTriplet) {
   let routeDominance = 0, defaults = 0, rebellions = 0, totalTurns = 0;
   let debtNet = 0, debtSamples = 0, indNet = 0, indSamples = 0;
   for (const g of games) {
-    const r = computeBalanceReport(g.state, g.decisionLog);
+    const r = g.report || (g.report = computeBalanceReport(g.state, g.decisionLog));
     totalTurns += g.state.turnIndex;
     defaults += r.failures.default.length;
     rebellions += r.failures.rebellion.length;
@@ -10912,7 +11033,7 @@ function downloadBatchJSON(agg) {
     aggregate: agg,
     games: BATCH.games.map((g, i) => ({
       seed: BATCH.seeds[i],
-      report: computeBalanceReport(g.state, g.decisionLog),
+      report: g.report || (g.report = computeBalanceReport(g.state, g.decisionLog)),
     })),
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
@@ -11768,7 +11889,7 @@ reduce = function(s, action) {
         '<button type="button" data-speed="instant" title="No animation — instant resolution">Instant</button>' +
       '</div>' +
       '<button type="button" id="btnMute" title="Toggle all sound">Sound: on</button>';
-    menu.appendChild(wrap);
+    (menu.querySelector('.game-menu-panel') || menu).appendChild(wrap);
 
     const speedGrp = wrap.querySelector('#juiceSpeed');
     function syncSpeed() {

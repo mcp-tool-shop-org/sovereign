@@ -92,7 +92,7 @@ h2 {
 }
 h2 .ord {
   font-family: var(--mono); font-size: 12px;
-  letter-spacing: .12em; opacity: .7;
+  letter-spacing: .12em; color: var(--ink-muted); opacity: 1;
   vertical-align: middle; margin-right: 10px;
 }
 h3 {
@@ -160,7 +160,7 @@ table.audit th {
 table.audit td.n {
   font-family: var(--mono); font-size: 9.5px;
   width: 28px; text-align: right; padding-right: 8px;
-  color: var(--rule);
+  color: var(--ink-muted);
 }
 table.audit td.v {
   font-family: var(--ui); font-size: 9px;
@@ -171,7 +171,7 @@ table.audit td.v.pass  { color: var(--commercial-infrastructure); }
 table.audit td.v.minor { color: var(--revenue-system, #7A530B); }
 table.audit td.v.fail  { color: var(--highlight); }
 table.audit td.check { font-family: var(--body); }
-table.audit td.notes { color: rgba(26,22,18,0.78); font-size: 10px; }
+table.audit td.notes { color: var(--ink-muted); font-size: 10px; }
 table.audit tr.row-pass  td.v::before  { content: "✓ "; }
 table.audit tr.row-minor td.v::before  { content: "! "; }
 table.audit tr.row-fail  td.v::before  { content: "✕ "; }
@@ -196,7 +196,7 @@ table.audit tr.row-fail  td.v::before  { content: "✕ "; }
 .fix.p0 .priority { background: var(--highlight); }
 .fix.p1 .priority { background: var(--national-finance); }
 .fix.p2 .priority { background: var(--state-debt); }
-.fix.p3 .priority { background: var(--rule); }
+.fix.p3 .priority { background: var(--ink-muted); }
 .fix .title-row {
   font-family: var(--display); font-weight: 700; font-size: 13px;
   margin-bottom: 2px;
@@ -267,7 +267,7 @@ table.audit tr.row-fail  td.v::before  { content: "✕ "; }
 
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 
-<div class="viewport">
+<main class="viewport">
 
 <!-- =============================================================
      PAGE 1 — TITLE + SUMMARY + CHECKLIST (rows 1–14)
@@ -475,7 +475,7 @@ Optional add-ons (not in current file)
   </footer>
 </section>
 
-</div>
+</main>
 
 </body>
 </html>

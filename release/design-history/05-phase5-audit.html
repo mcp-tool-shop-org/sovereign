@@ -37,7 +37,7 @@ h1.title { font-family:var(--display); font-weight:400; font-size:38px; line-hei
 .subtitle { font-family:var(--display); font-style:italic; font-size:14px; margin-bottom:12px; }
 .lede { font-family:var(--display); font-style:italic; font-size:13px; line-height:1.45; max-width:64ch; margin:0 0 14px; }
 h2 { font-family:var(--display); font-weight:400; font-size:20px; margin:16px 0 6px; border-bottom:1px solid var(--ink); padding-bottom:3px; }
-h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; opacity:.65; margin-right:8px; }
+h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-muted); opacity:1; margin-right:8px; }
 h3 { font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:10px 0 4px; }
 p,li { font-family:var(--body); font-size:11px; line-height:1.5; margin:0 0 5px; }
 ul,ol { padding-left:18px; margin:0 0 6px; }
@@ -50,12 +50,12 @@ th { font-family:var(--ui); font-weight:700; letter-spacing:.12em; text-transfor
 td.n { font-family:var(--mono); font-size:10px; text-align:right; }
 td.v { font-family:var(--ui); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
 td.v.pass { color:var(--commercial-infrastructure); }
-td.v.warn { color:#B07A1F; }
+td.v.warn { color:#6A4608; }
 td.v.fail { color:var(--highlight); }
-.tag-pass { background:rgba(46,122,107,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
-.tag-warn { background:rgba(176,122,31,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#B07A1F; }
-.tag-fail { background:rgba(200,57,46,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
-.tag-info { background:rgba(31,45,82,0.12); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--national-finance); }
+.tag-pass { background:#E8F3F0; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
+.tag-warn { background:#F7ECDA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#6A4608; }
+.tag-fail { background:#F9ECEA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
+.tag-info { background:#E9EEF6; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--national-finance); }
 .verdict { padding:12px 14px; border:1.5px solid var(--ink); background:var(--parchment-2); margin:10px 0; position:relative; }
 .verdict::before { content:""; position:absolute; inset:5px; border:.5px solid var(--rule-soft); pointer-events:none; }
 .verdict .stamp { display:inline-block; font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; border:1.5px solid var(--commercial-infrastructure); color:var(--commercial-infrastructure); padding:4px 10px; margin-bottom:6px; background:var(--parchment); font-weight:700; }
@@ -63,16 +63,16 @@ td.v.fail { color:var(--highlight); }
 .callout p { margin:0 0 4px; }
 .callout p:last-child { margin-bottom:0; }
 .severity-l { display:inline-block; font-family:var(--ui); font-size:8px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; padding:1px 5px; border:0.5px solid var(--rule); margin-right:4px; }
-.severity-l.low { background:rgba(46,122,107,0.15); color:var(--commercial-infrastructure); border-color:var(--commercial-infrastructure); }
-.severity-l.med { background:rgba(176,122,31,0.15); color:#B07A1F; border-color:#B07A1F; }
-.severity-l.high { background:rgba(200,57,46,0.15); color:var(--highlight); border-color:var(--highlight); }
+.severity-l.low { background:#E8F3F0; color:var(--commercial-infrastructure); border-color:var(--commercial-infrastructure); }
+.severity-l.med { background:#F7ECDA; color:#6A4608; border-color:#6A4608; }
+.severity-l.high { background:#F9ECEA; color:var(--highlight); border-color:var(--highlight); }
 .severity-l.crit { background:var(--highlight); color:#fff; border-color:var(--ink); }
 .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0 12px; }
 .summary-grid .cell { padding:6px 10px; background:var(--parchment-2); border:1px solid var(--ink); }
-.summary-grid .cell .label { font-family:var(--ui); font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.75; }
+.summary-grid .cell .label { font-family:var(--ui); font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-muted); opacity:1; }
 .summary-grid .cell .val { font-family:var(--display); font-size:18px; line-height:1; margin-top:2px; }
 .summary-grid .cell .val.pass { color:var(--commercial-infrastructure); }
-.summary-grid .cell .val.warn { color:#B07A1F; }
+.summary-grid .cell .val.warn { color:#6A4608; }
 .summary-grid .cell .val.fail { color:var(--highlight); }
 .fileref { font-family:var(--mono); font-size:9px; background:var(--ink); color:var(--parchment); padding:1px 5px; letter-spacing:.1em; }
 </style>
@@ -81,7 +81,7 @@ td.v.fail { color:var(--highlight); }
 
 <div class="toolbar"><button onclick="window.print()">Print / save PDF</button></div>
 
-<div class="viewport">
+<main class="viewport">
 
 <!-- ============================================================ PAGE 1 ============================================================ -->
 <section class="page">
@@ -299,7 +299,7 @@ td.v.fail { color:var(--highlight); }
 
 </section>
 
-</div>
+</main>
 
 </body>
 </html>

@@ -37,7 +37,7 @@ h1.title { font-family:var(--display); font-weight:400; font-size:38px; line-hei
 .subtitle { font-family:var(--display); font-style:italic; font-size:14px; margin-bottom:12px; }
 .lede { font-family:var(--display); font-style:italic; font-size:13px; line-height:1.45; max-width:64ch; margin:0 0 14px; }
 h2 { font-family:var(--display); font-weight:400; font-size:20px; margin:16px 0 6px; border-bottom:1px solid var(--ink); padding-bottom:3px; }
-h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; opacity:.65; margin-right:8px; }
+h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-muted); opacity:1; margin-right:8px; }
 h3 { font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:10px 0 4px; }
 p, li { font-family:var(--body); font-size:11px; line-height:1.5; margin:0 0 5px; }
 ul, ol { padding-left:18px; margin:0 0 6px; }
@@ -51,14 +51,14 @@ th { font-family:var(--ui); font-weight:700; letter-spacing:.12em; text-transfor
 td.n { font-family:var(--mono); font-size:10px; text-align:right; }
 td.v { font-family:var(--ui); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 td.v.pass { color:var(--commercial-infrastructure); }
-td.v.warn { color:#B07A1F; }
+td.v.warn { color:#6A4608; }
 td.v.fail { color:var(--highlight); }
-.tag-pass { background:rgba(46,122,107,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
-.tag-warn { background:rgba(176,122,31,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#B07A1F; }
-.tag-fail { background:rgba(200,57,46,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
+.tag-pass { background:#E8F3F0; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
+.tag-warn { background:#F7ECDA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#6A4608; }
+.tag-fail { background:#F9ECEA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
 .verdict { padding:12px 14px; border:1.5px solid var(--ink); background:var(--parchment-2); margin:10px 0; position:relative; }
 .verdict::before { content:""; position:absolute; inset:5px; border:.5px solid var(--rule-soft); pointer-events:none; }
-.verdict .stamp { display:inline-block; font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; border:1.5px solid #B07A1F; color:#B07A1F; padding:4px 10px; margin-bottom:6px; background:var(--parchment); }
+.verdict .stamp { display:inline-block; font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; border:1.5px solid #6A4608; color:#6A4608; padding:4px 10px; margin-bottom:6px; background:var(--parchment); }
 .verdict h3 { font-family:var(--display); font-weight:400; font-size:18px; text-transform:none; letter-spacing:0; margin:0 0 6px; }
 .callout { border-left:2px solid var(--highlight); padding:5px 10px; background:rgba(200,57,46,0.04); margin:6px 0; font-size:10.5px; }
 .callout.ok { border-left-color:var(--commercial-infrastructure); background:rgba(46,122,107,0.05); }
@@ -66,8 +66,8 @@ td.v.fail { color:var(--highlight); }
 .callout.ok strong { color:var(--commercial-infrastructure); }
 .signature { margin-top:14px; padding-top:8px; border-top:1px solid var(--ink); display:flex; justify-content:space-between; font-family:var(--ui); font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; }
 .bug { padding:8px 12px; border:1px solid var(--ink); background:var(--parchment-2); margin:8px 0; }
-.bug h4 { font-family:var(--display); font-weight:700; font-size:13px; margin:0 0 4px; }
-.bug .where { font-family:var(--mono); font-size:9.5px; opacity:.75; }
+.bug h3, .bug h4 { font-family:var(--display); font-weight:700; font-size:13px; text-transform:none; letter-spacing:0; margin:0 0 4px; }
+.bug .where { font-family:var(--mono); font-size:9.5px; color:var(--ink-muted); opacity:1; }
 .bug .repro { font-family:var(--body); font-size:10.5px; margin:4px 0; }
 .bug .patch { font-family:var(--mono); font-size:9.5px; background:rgba(26,22,18,0.04); border-left:2px solid var(--ink); padding:5px 8px; margin-top:4px; white-space:pre-wrap; }
 </style>
@@ -76,7 +76,7 @@ td.v.fail { color:var(--highlight); }
 
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 
-<div class="viewport">
+<main class="viewport">
 
 <!-- ============================================================
      PAGE 1 — VERDICT + CHECKLIST
@@ -131,7 +131,7 @@ td.v.fail { color:var(--highlight); }
   <h2><span class="ord">§ 03</span>Bugs Found · Required Fixes</h2>
 
   <div class="bug">
-    <h4>BUG-01 · <span class="tag-fail">Critical</span> · Endgame UI never renders on lap-7 completion</h4>
+    <h3>BUG-01 · <span class="tag-fail">Critical</span> · Endgame UI never renders on lap-7 completion</h3>
     <div class="where">Source: <code>MOVE_TOKEN</code> reducer case, lines 630–644.</div>
     <div class="repro">When the player passes Treasury Opens on what would be their 8th time across the start line (completing lap 7), <code>PASS_TREASURY_OPENS</code> is dispatched recursively. That handler increments <code>s.lap</code> to 8, calls <code>END_GAME</code>, and <code>END_GAME</code> sets <code>s.phase = 'game-over'</code> and <code>s.status = 'gameOver'</code>. Control returns to <code>MOVE_TOKEN</code>, which then unconditionally executes <code>s.phase = 'resolve-landing'</code> — clobbering the <code>game-over</code> phase. <code>render()</code> checks <code>STATE.phase !== 'game-over'</code> in <code>renderEndgame()</code> and hides the endgame view. The player sees the regular grid with status flagged but no scoring panel.</div>
     <div class="patch">--- MOVE_TOKEN case
@@ -154,7 +154,7 @@ case 'MOVE_TOKEN': {
   </div>
 
   <div class="bug">
-    <h4>BUG-02 · <span class="tag-fail">High</span> · Bankruptcy never tracked, never ends the game</h4>
+    <h3>BUG-02 · <span class="tag-fail">High</span> · Bankruptcy never tracked, never ends the game</h3>
     <div class="where">Source: <code>player.bankruptLaps</code> declared in <code>initialState()</code> at line 521 but never modified. No <code>BANKRUPT</code> action exists.</div>
     <div class="repro">Spec acceptance criterion #10 lists three game-termination paths: lap-7 completion, Default firing, and <em>player bankruptcy (cash &lt; 0 with no remaining recoverable value)</em>. The current state machine has no bankruptcy detection. The player's cash can go arbitrarily negative through tax spaces, card effects, and Crisis exit costs. <code>computeFinalInfluence()</code> reads <code>s.player.bankruptLaps</code> for the <strong>− 1 Influence per lap spent bankrupt</strong> deduction (rule line in <code>computeFinalInfluence</code>) but that field is always zero. Effect: a player can play through 7 laps with negative cash and never lose Influence for it; no early-termination path triggers.</div>
     <div class="patch">// Add to adjustCash() helper, after s.player.cash += delta:
@@ -182,7 +182,7 @@ case 'MOVE_TOKEN': {
   <header class="doc-head"><span class="brand-mark">SOVEREIGN</span><span class="sigil">Bugs · 03 · Deviation</span><span>3 / 4</span></header>
 
   <div class="bug">
-    <h4>BUG-03 · <span class="tag-warn">Minor</span> · Capacity ≥ 8 endgame bonus over-counts</h4>
+    <h3>BUG-03 · <span class="tag-warn">Minor</span> · Capacity ≥ 8 endgame bonus over-counts</h3>
     <div class="where">Source: <code>computeFinalInfluence()</code>, lines ~858–862.</div>
     <div class="repro">The v0.2 rule reads: <em>"If Industrial Capacity ≥ 8, each Manufactures and Strategic Industry owner gains + 2 Influence."</em> The intended reading is one owner gains +2 per system they hold (i.e. up to +4 if they own properties in both systems). The implementation computes <code>n = countOwnedSys('manufactures') + countOwnedSys('strategic-industry')</code> and adds <code>n × 2</code> — that scales by the number of <em>properties</em> in those systems, not owners. A player with all 3 Manufactures + all 2 Strategic properties scores +10 instead of +4.</div>
     <div class="patch">--- computeFinalInfluence, Capacity ≥ 8 block
@@ -205,7 +205,7 @@ case 'MOVE_TOKEN': {
   <h2><span class="ord">§ 04</span>Deviation Notes · Not Required Fixes</h2>
 
   <div class="bug">
-    <h4>DEV-01 · Spec named 18 actions; reducer has 16 cases</h4>
+    <h3>DEV-01 · Spec named 18 actions; reducer has 16 cases</h3>
     <div class="where">Source: <code>reduce()</code> switch statement, lines 589–824.</div>
     <div class="repro">The spec lists these named actions as required: <code>BEGIN_LAP · ROLL_DICE · MOVE_TOKEN · PASS_TREASURY_OPENS · RESOLVE_LANDING · BUY_ASSET · DECLINE_ASSET · UPGRADE_ASSET · DRAW_CARD · RESOLVE_CARD · RESOLVE_CARD_CHOICE · CAST_VOTE · TRIGGER_DEFAULT · TRIGGER_REBELLION · END_TURN · END_GAME</code> — that is 16. The spec narrative also lists <code>OPEN_ACT_VOTE</code>, <code>RESOLVE_ACT</code>, and <code>UPDATE_TRACK</code> as separate actions in its action-set introduction but the canonical list (above) is 16. The reducer matches the canonical list exactly.</div>
     <div class="repro" style="margin-top:5px"><strong>If the audit's stricter reading (18 actions including <code>OPEN_ACT_VOTE</code> / <code>RESOLVE_ACT</code> / <code>UPDATE_TRACK</code>) is correct, the patch is to split those three behaviors out as discrete dispatched cases:</strong></div>
@@ -263,6 +263,6 @@ case 'UPDATE_TRACK':  // currently inlined as adjustTrack() helper
   <div class="signature"><span>Sovereign · Phase 3 Audit · FC-AU-002</span><span>End · 4 / 4</span></div>
 </section>
 
-</div>
+</main>
 </body>
 </html>

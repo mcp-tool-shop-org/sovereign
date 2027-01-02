@@ -37,7 +37,7 @@ h1.title { font-family:var(--display); font-weight:400; font-size:38px; line-hei
 .subtitle { font-family:var(--display); font-style:italic; font-size:14px; margin-bottom:12px; }
 .lede { font-family:var(--display); font-style:italic; font-size:13px; line-height:1.45; max-width:64ch; margin:0 0 14px; }
 h2 { font-family:var(--display); font-weight:400; font-size:20px; margin:16px 0 6px; border-bottom:1px solid var(--ink); padding-bottom:3px; }
-h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; opacity:.65; margin-right:8px; }
+h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-muted); opacity:1; margin-right:8px; }
 h3 { font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:10px 0 4px; }
 p,li { font-family:var(--body); font-size:11px; line-height:1.5; margin:0 0 5px; }
 ul,ol { padding-left:18px; margin:0 0 6px; }
@@ -50,18 +50,18 @@ th { font-family:var(--ui); font-weight:700; letter-spacing:.12em; text-transfor
 td.n { font-family:var(--mono); font-size:10px; text-align:right; }
 td.v { font-family:var(--ui); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 td.v.pass { color:var(--commercial-infrastructure); }
-td.v.warn { color:#B07A1F; }
+td.v.warn { color:#6A4608; }
 td.v.fail { color:var(--highlight); }
-.tag-pass { background:rgba(46,122,107,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
-.tag-warn { background:rgba(176,122,31,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#B07A1F; }
-.tag-fail { background:rgba(200,57,46,0.15); padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
+.tag-pass { background:#E8F3F0; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
+.tag-warn { background:#F7ECDA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#6A4608; }
+.tag-fail { background:#F9ECEA; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
 .verdict { padding:12px 14px; border:1.5px solid var(--ink); background:var(--parchment-2); margin:10px 0; position:relative; }
 .verdict::before { content:""; position:absolute; inset:5px; border:.5px solid var(--rule-soft); pointer-events:none; }
-.verdict .stamp { display:inline-block; font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; border:1.5px solid #B07A1F; color:#B07A1F; padding:4px 10px; margin-bottom:6px; background:var(--parchment); }
+.verdict .stamp { display:inline-block; font-family:var(--display); font-size:14px; letter-spacing:.12em; text-transform:uppercase; border:1.5px solid #6A4608; color:#6A4608; padding:4px 10px; margin-bottom:6px; background:var(--parchment); }
 .verdict h3 { font-family:var(--display); font-weight:400; font-size:18px; text-transform:none; letter-spacing:0; margin:0 0 6px; }
 .bug { padding:8px 12px; border:1px solid var(--ink); background:var(--parchment-2); margin:8px 0; }
-.bug h4 { font-family:var(--display); font-weight:700; font-size:13px; margin:0 0 4px; }
-.bug .where { font-family:var(--mono); font-size:9.5px; opacity:.75; }
+.bug h3, .bug h4 { font-family:var(--display); font-weight:700; font-size:13px; text-transform:none; letter-spacing:0; margin:0 0 4px; }
+.bug .where { font-family:var(--mono); font-size:9.5px; color:var(--ink-muted); opacity:1; }
 .bug .repro { font-family:var(--body); font-size:10.5px; margin:4px 0; }
 .bug .patch { font-family:var(--mono); font-size:9.5px; background:rgba(26,22,18,0.04); border-left:2px solid var(--ink); padding:5px 8px; margin-top:4px; white-space:pre-wrap; }
 .signature { margin-top:14px; padding-top:8px; border-top:1px solid var(--ink); display:flex; justify-content:space-between; font-family:var(--ui); font-size:8.5px; letter-spacing:.16em; text-transform:uppercase; }
@@ -71,7 +71,7 @@ td.v.fail { color:var(--highlight); }
 
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 
-<div class="viewport">
+<main class="viewport">
 
 <section class="page">
   <header class="doc-head">
@@ -120,7 +120,7 @@ td.v.fail { color:var(--highlight); }
   <h2><span class="ord">§ 03</span>Bugs Found</h2>
 
   <div class="bug">
-    <h4>BUG-01 · <span class="tag-fail">Critical</span> · Card-driven movement (Yellow Fever) skips landing resolution</h4>
+    <h3>BUG-01 · <span class="tag-fail">Critical</span> · Card-driven movement (Yellow Fever) skips landing resolution</h3>
     <div class="where">Source: <code>finishLanding()</code> and Market Shock card #8 "Yellow Fever Outbreak". <code>RESOLVE_CARD</code> calls <code>finishLanding(s)</code> which unconditionally calls <code>END_TURN</code>. Yellow Fever sets <code>s.pendingResolveLanding = true</code> intending to trigger a follow-up RESOLVE_LANDING for the new position. But END_TURN advances <code>activePlayerIndex</code> first. The <code>queueMicrotask</code> check then dispatches RESOLVE_LANDING for the <em>next</em> player at whatever space they're standing on.</div>
     <div class="repro">Land on a Market Shock space, draw Yellow Fever (card #8). Player moves to nearest Commercial Infrastructure. No rent is paid even when that space is owned by an opponent. Next player's turn begins and their turn's landing fires as if they had rolled and landed — but they haven't rolled yet. Ledger shows an out-of-order RESOLVE event.</div>
     <div class="patch">// In finishLanding(s):
@@ -138,7 +138,7 @@ function finishLanding(s) {
   </div>
 
   <div class="bug">
-    <h4>BUG-02 · <span class="tag-fail">Critical</span> · Card-driven auction (Speculation Fever) gets clobbered</h4>
+    <h3>BUG-02 · <span class="tag-fail">Critical</span> · Card-driven auction (Speculation Fever) gets clobbered</h3>
     <div class="where">Source: Market Shock card #3 "Speculation Fever" sets <code>s.pendingAuction</code> and <code>s.phase = 'auction'</code>. Then <code>RESOLVE_CARD</code> calls <code>finishLanding(s)</code>, which sets <code>s.phase = 'awaiting-roll'</code> and dispatches END_TURN — destroying the auction's phase before any bids can be collected.</div>
     <div class="repro">Land on Market Shock, draw Speculation Fever. Track movement (Resistance +1) is logged. Auction is supposed to open for an unowned Rev/State Debt property. Instead the turn ends immediately and the auction is silently dropped. <code>pendingAuction</code> remains set on state but is never rendered or resolved.</div>
     <div class="patch">// In finishLanding(s), respect card-set sub-phases:
@@ -158,7 +158,7 @@ function finishLanding(s) {
   </div>
 
   <div class="bug">
-    <h4>BUG-03 · <span class="tag-warn">High</span> · Failed Acts do not re-queue · ledger claims otherwise</h4>
+    <h3>BUG-03 · <span class="tag-warn">High</span> · Failed Acts do not re-queue · ledger claims otherwise</h3>
     <div class="where">Source: <code>CAST_VOTE</code> case logs "will re-queue next lap" when an Act fails, but the reducer doesn't modify <code>state.acts</code> beyond clearing <code>current</code>. On the next lap, <code>BEGIN_LAP</code> calls <code>ACTS.find(a =&gt; a.lap === s.lap)</code> which returns the canonical Act for that lap — the failed Act is gone.</div>
     <div class="repro">Vote NO three times on the Funding Act in lap 1. Ledger says "Funding Act fails · will re-queue next lap." Lap 2 begins, Assumption Act is revealed for vote. Funding Act is never seen again. Per Phase 3 spec this was an accepted simplification — but the ledger claim is misleading.</div>
     <div class="patch">// Option A (matches Phase 3 simplification): just fix the log
@@ -177,7 +177,7 @@ function finishLanding(s) {
   <header class="doc-head"><span class="brand-mark">SOVEREIGN</span><span class="sigil">Medium bugs · 04–06</span><span>3 / 4</span></header>
 
   <div class="bug">
-    <h4>BUG-04 · <span class="tag-warn">High</span> · Opponent decision reasons lost at BUY_ASSET / DECLINE_ASSET</h4>
+    <h3>BUG-04 · <span class="tag-warn">High</span> · Opponent decision reasons lost at BUY_ASSET / DECLINE_ASSET</h3>
     <div class="where">Source: <code>renderControls()</code> calls <code>dispatch({type:'BUY_ASSET', reason})</code> for opponents after computing <code>decideBuy()</code>. The BUY_ASSET reducer case reads <code>s.pendingLanding</code> but ignores <code>action.reason</code>. The opponent's profile reason ("aligned with profile; cash 820 ≥ cost+reserve 420") is dropped; the ledger logs only the generic "Buy Customs House" entry. Same story for DECLINE_ASSET. <code>decideEarlyVoteFee()</code> is similarly never called in the reducer.</div>
     <div class="repro">Open the ledger after Hamilton (Treasury/Finance) buys an asset. The reason for the buy is not present. The human cannot read the rule that fired without inspecting the source. Spec requirement § 04 says "every decision logs a reason referencing visible state" — partially met for votes / bids, not met for buy / decline / upgrade for opponents.</div>
     <div class="patch">// In BUY_ASSET:
@@ -195,7 +195,7 @@ function finishLanding(s) {
   </div>
 
   <div class="bug">
-    <h4>BUG-05 · <span class="tag-warn">Medium</span> · Crisis exit ignores doubles and skip-turn options</h4>
+    <h3>BUG-05 · <span class="tag-warn">Medium</span> · Crisis exit ignores doubles and skip-turn options</h3>
     <div class="where">Source: <code>ROLL_DICE</code> case handles Crisis by auto-paying 50 TN if <code>p.cash &gt;= 50</code>, otherwise skipping. Rules give three options: (a) pay 50 TN, (b) roll doubles, (c) skip one full turn and exit on the following turn. Only (a) is implemented. The human is denied agency; opponents waste cash they could have saved by rolling doubles or skipping.</div>
     <div class="repro">Land on Constitutional Crisis. Next turn, ROLL_DICE is dispatched. Cash is silently debited 50 TN before the dice are rolled. The human never sees a choice; opponents never roll for doubles.</div>
     <div class="patch">// Split Crisis exit into a pre-roll sub-phase for the human:
@@ -210,7 +210,7 @@ function finishLanding(s) {
   </div>
 
   <div class="bug">
-    <h4>BUG-06 · <span class="tag-warn">Low</span> · Strict Construction Objection · opponent choice hardcoded</h4>
+    <h3>BUG-06 · <span class="tag-warn">Low</span> · Strict Construction Objection · opponent choice hardcoded</h3>
     <div class="where">Source: <code>DRAW_CARD</code> case, opponent-path. When an opponent draws a card with choices (only Strict Construction), code dispatches <code>RESOLVE_CARD_CHOICE</code> with <code>choiceIndex: 1</code> (always "pay 50 TN") via setTimeout. This is profile-blind: Merchant/Infrastructure might prefer Crisis (it preserves cash for the route grand-slam); Treasury/Finance might prefer paying.</div>
     <div class="repro">Have an opponent land on a Republic Debate space and draw card #1. They always pay 50 TN. Profile asset priorities don't enter the decision.</div>
     <div class="patch">// Add a decideCardChoice(profile, player, card, state) function
@@ -269,6 +269,6 @@ function finishLanding(s) {
   <div class="signature"><span>Sovereign · Phase 4 Audit · FC-AU-003</span><span>End · 4 / 4</span></div>
 </section>
 
-</div>
+</main>
 </body>
 </html>

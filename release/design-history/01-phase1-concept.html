@@ -37,7 +37,7 @@ h1.title { font-family:var(--display); font-weight:400; font-size:44px; line-hei
 .subtitle { font-family:var(--display); font-style:italic; font-size:14px; margin-bottom:12px; }
 .lede { font-family:var(--display); font-style:italic; font-size:13px; line-height:1.45; max-width:64ch; margin:0 0 14px; }
 h2 { font-family:var(--display); font-weight:400; font-size:20px; margin:18px 0 6px; border-bottom:1px solid var(--ink); padding-bottom:3px; }
-h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; opacity:.65; margin-right:8px; }
+h2 .ord { font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-muted); opacity:1; margin-right:8px; }
 h3 { font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:10px 0 4px; }
 h4 { font-family:var(--display); font-weight:700; font-size:12px; margin:6px 0 3px; }
 p, li { font-family:var(--body); font-size:10.5px; line-height:1.5; margin:0 0 5px; }
@@ -58,26 +58,26 @@ td.n { font-family:var(--mono); font-size:9.5px; text-align:right; font-variant-
 .split-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .split-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
 .box { border:1px solid var(--rule-soft); padding:8px 10px; background:rgba(26,22,18,0.025); }
-.box h4 { margin:0 0 3px; }
+.box h3, .box h4 { font-family:var(--display); font-weight:700; font-size:12px; text-transform:none; letter-spacing:0; margin:0 0 3px; }
 .box p { margin:0 0 3px; font-size:10px; }
 .diagram { font-family:var(--mono); font-size:10px; line-height:1.55; white-space:pre; padding:8px 10px; border:1px solid var(--rule-soft); background:var(--parchment-2); margin:6px 0; overflow:auto; }
 .surface { display:grid; grid-template-columns:140px 1fr; gap:8px 14px; margin:4px 0 8px; align-items:start; padding:6px 10px; border:1px dashed var(--ink); }
 .surface .name { font-family:var(--display); font-weight:700; font-size:13px; }
 .surface .desc { font-family:var(--body); font-size:10px; line-height:1.4; }
-.tag-mvp { background:rgba(46,122,107,0.18); padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
-.tag-v2 { background:rgba(31,45,82,0.12); padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--national-finance); }
-.tag-out { background:rgba(200,57,46,0.15); padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
+.tag-mvp { background:#E8F3F0; padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--commercial-infrastructure); }
+.tag-v2 { background:#E9EEF6; padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--national-finance); }
+.tag-out { background:#F9ECEA; padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--highlight); }
 .narration { border:1px solid var(--ink); padding:8px 12px; background:var(--parchment-2); margin:5px 0; }
 .narration h4 { margin:0 0 4px; font-family:var(--display); font-weight:400; font-size:13px; font-style:italic; }
 .narration .snip { font-family:var(--body); font-size:10.5px; line-height:1.45; }
-.narration .expand { font-family:var(--mono); font-size:8.5px; opacity:.7; text-transform:uppercase; letter-spacing:.18em; margin-top:4px; }
+.narration .expand { font-family:var(--mono); font-size:8.5px; color:var(--ink-muted); opacity:1; text-transform:uppercase; letter-spacing:.18em; margin-top:4px; }
 </style>
 </head>
 <body>
 
 <div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 
-<div class="viewport">
+<main class="viewport">
 
 <!-- ============================================================
      PAGE 1 — TITLE + INTENT + LOOP
@@ -211,7 +211,7 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
 
   <div class="split-3">
     <div class="box">
-      <h4>A · Guided Treasury Secretary</h4>
+      <h3>A · Guided Treasury Secretary</h3>
       <p><strong>Goal:</strong> build a stable Hamiltonian economy against scripted political and market pressure.</p>
       <p><strong>Agency:</strong> human plays a single role and makes all asset and vote decisions. Opponents are minimal — a scripted "Opposition" votes on every Act based on shared-track state.</p>
       <p><strong>Opponents:</strong> 1 scripted Opposition (votes NO on Acts that raise Resistance).</p>
@@ -221,7 +221,7 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
     </div>
 
     <div class="box">
-      <h4>B · Competitive Solo Table</h4>
+      <h3>B · Competitive Solo Table</h3>
       <p><strong>Goal:</strong> beat 2 scripted opponents on Influence at lap 7.</p>
       <p><strong>Agency:</strong> human plays a role of their choosing.</p>
       <p><strong>Opponents:</strong> 2 scripted profiles. MVP pairs <em>Treasury / Finance</em> + <em>Merchant / Infrastructure</em>.</p>
@@ -231,7 +231,7 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
     </div>
 
     <div class="box">
-      <h4>C · Simulation Replay</h4>
+      <h3>C · Simulation Replay</h3>
       <p><strong>Goal:</strong> watch or step through an AI-only game.</p>
       <p><strong>Agency:</strong> none in-game. Player picks the seed, profiles, and speed.</p>
       <p><strong>Opponents:</strong> 3–4 scripted profiles, all AI.</p>
@@ -357,7 +357,7 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
 
   <div class="split-2">
     <div class="box">
-      <h4>Automated (no human input)</h4>
+      <h3>Automated (no human input)</h3>
       <ul>
         <li>Dice roll · 2d6, RNG-seeded for replay.</li>
         <li>Movement · token slides along board path.</li>
@@ -375,7 +375,7 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
       </ul>
     </div>
     <div class="box">
-      <h4>Player choice (no automation)</h4>
+      <h3>Player choice (no automation)</h3>
       <ul>
         <li>Role selection at game start.</li>
         <li>Solo mode selection.</li>
@@ -627,6 +627,6 @@ SETUP → [LAP_START → ACT_VOTE → ACT_RESOLVE] → TURN_LOOP[N]
   <div class="signature"><span>Sovereign · Solo / Digital Concept · v0.1</span><span>End of Document · 8 / 8</span></div>
 </section>
 
-</div>
+</main>
 </body>
 </html>

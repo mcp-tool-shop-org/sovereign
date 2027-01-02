@@ -35,7 +35,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .topbar { background:var(--parchment); border-bottom:1px solid var(--ink); padding:14px 22px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; }
 .brand { display:flex; flex-direction:column; }
 .brand .eyebrow { font-family:var(--ui); font-size:9px; letter-spacing:.32em; text-transform:uppercase; color:var(--national-finance); margin-bottom:2px; }
-.brand .title { font-family:var(--display); font-size:24px; line-height:1; letter-spacing:-.01em; }
+.brand .title { font-family:var(--display); font-weight:400; font-size:24px; line-height:1; letter-spacing:-.01em; margin:0; }
 .brand .sub { font-family:var(--display); font-style:italic; font-size:11px; margin-top:2px; }
 .brand .placeholder { display:inline-block; margin-left:8px; padding:1px 6px; font-family:var(--ui); font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; background:var(--parchment-2); border:1px dashed var(--ink); color:var(--ink); vertical-align:middle; font-weight:700; }
 .topbar .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
@@ -53,7 +53,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .panel::before { content:""; position:absolute; inset:5px; border:0.5px solid var(--rule-soft); pointer-events:none; }
 .panel .panel-head { display:flex; justify-content:space-between; align-items:baseline; padding-bottom:6px; border-bottom:1px solid var(--ink); margin-bottom:8px; }
 .panel .panel-head .name { font-family:var(--ui); font-size:9.5px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; }
-.panel .panel-head .surface-id { font-family:var(--mono); font-size:9px; letter-spacing:.08em; opacity:.7; }
+.panel .panel-head .surface-id { font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--ink-muted); opacity:1; }
 .panel h3 { font-family:var(--display); font-weight:400; font-size:16px; margin:0 0 4px; letter-spacing:-.005em; }
 .panel p, .panel li { font-family:var(--body); font-size:11px; line-height:1.45; margin:0 0 4px; }
 .panel ul { padding-left:16px; margin:0 0 6px; }
@@ -65,7 +65,8 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .board-grid { position:absolute; inset:14px; display:grid; grid-template-columns: 1fr repeat(9, 1fr) 1fr; grid-template-rows: 1fr repeat(9, 1fr) 1fr; gap:1px; background:var(--ink); }
 .board-cell { background:var(--parchment); position:relative; padding:3px 4px; display:flex; flex-direction:column; justify-content:space-between; font-family:var(--ui); font-size:7.5px; letter-spacing:.04em; min-width:0; overflow:hidden; cursor:pointer; }
 .board-cell:hover { background:var(--parchment-2); }
-.board-cell .num { font-family:var(--mono); font-size:7.5px; opacity:.55; }
+.board-cell:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
+.board-cell .num { font-family:var(--mono); font-size:7.5px; color:var(--ink-muted); opacity:1; }
 .board-cell .nm { font-family:var(--display); font-size:8.5px; line-height:1.05; text-wrap:balance; }
 .board-cell .band { position:absolute; top:0; left:0; right:0; height:5px; }
 .board-cell.empty { background: transparent; }
@@ -114,7 +115,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .board-center .bc-tracks .t.credit { color: var(--national-finance); }
 .board-center .bc-tracks .t.resist { color: var(--highlight); }
 .board-center .bc-tracks .t.indust { color: var(--manufactures); }
-.board-center .bc-acts { font-family:var(--ui); font-size:8px; letter-spacing:.18em; text-transform:uppercase; margin-top:4px; opacity:.75; }
+.board-center .bc-acts { font-family:var(--ui); font-size:8px; letter-spacing:.18em; text-transform:uppercase; margin-top:4px; color:var(--ink-muted); opacity:1; }
 
 /* ===== BOARD LEGEND ========================================= */
 .board-legend { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-family:var(--ui); font-size:9px; letter-spacing:.1em; }
@@ -129,7 +130,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .ledger::before { content:""; position:absolute; inset:4px; border:0.5px solid var(--rule-soft); pointer-events:none; }
 .ledger .head { display:flex; justify-content:space-between; font-family:var(--ui); font-size:9px; letter-spacing:.22em; text-transform:uppercase; border-bottom:1px solid var(--ink); padding-bottom:4px; margin-bottom:6px; font-weight:700; }
 .ledger .row { display:grid; grid-template-columns: 64px 110px 1fr; gap:8px; padding:1px 0; border-bottom:0.5px dashed var(--rule-soft); }
-.ledger .row .stamp { color:var(--ink); opacity:.7; }
+.ledger .row .stamp { color:var(--ink-muted); opacity:1; }
 .ledger .row .actor { font-family:var(--ui); font-weight:700; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
 .ledger .row.cash .actor { color: var(--national-finance); }
 .ledger .row.track .actor { color: var(--manufactures); }
@@ -147,7 +148,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .treasury .cash-row .cash { font-family:var(--display); font-size:22px; line-height:1; }
 .treasury .cash-row .lbl { font-family:var(--ui); font-size:9px; letter-spacing:.18em; text-transform:uppercase; }
 .treasury .role-tag { display:inline-block; padding:1px 6px; background:var(--ink); color:var(--parchment); font-family:var(--ui); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
-.treasury .inf { font-family:var(--mono); font-size:9px; text-align:right; opacity:.8; margin-top:4px; }
+.treasury .inf { font-family:var(--mono); font-size:9px; text-align:right; color:var(--ink-muted); opacity:1; margin-top:4px; }
 
 .opponents { display:flex; flex-direction:column; gap:8px; }
 .opponent-card { padding:8px 10px; background:var(--parchment-2); border:1px solid var(--ink); }
@@ -176,7 +177,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .tracks-panel .t-row.credit .threshold { color: var(--national-finance); }
 .tracks-panel .t-row.resist .threshold { color: var(--highlight); }
 .tracks-panel .t-row.indust .threshold { color: var(--manufactures); }
-.tracks-panel .t-row .text-readout { font-family:var(--mono); font-size:9px; opacity:.75; margin-top:2px; }
+.tracks-panel .t-row .text-readout { font-family:var(--mono); font-size:9px; color:var(--ink-muted); opacity:1; margin-top:2px; }
 
 /* ===== ACTS PANEL =========================================== */
 .acts-panel .current-act { padding:8px 10px; background:var(--ink); color:var(--parchment); }
@@ -210,7 +211,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .inspector .card-art { padding:8px 10px; background:var(--parchment-2); border:1px solid var(--ink); margin-bottom:8px; }
 .inspector .card-art .band { padding:3px 6px; color:#fff; font-family:var(--ui); font-size:9px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; display:flex; justify-content:space-between; }
 .inspector .card-art .nm { font-family:var(--display); font-size:16px; margin-top:5px; line-height:1.1; }
-.inspector .card-art .subkind { font-family:var(--ui); font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.75; margin-top:2px; }
+.inspector .card-art .subkind { font-family:var(--ui); font-size:8.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-muted); opacity:1; margin-top:2px; }
 .inspector .card-art .flavor { font-family:var(--display); font-style:italic; font-size:10px; line-height:1.4; margin-top:6px; }
 .inspector .pay-table { width:100%; border-collapse:collapse; margin-top:6px; }
 .inspector .pay-table th, .inspector .pay-table td { font-family:var(--ui); font-size:9px; padding:3px 6px; border-bottom:0.5px solid var(--rule-soft); }
@@ -220,7 +221,8 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .inspector .historical { margin-top:8px; padding-top:6px; border-top:1px dashed var(--rule-soft); }
 .inspector .historical .lbl { font-family:var(--ui); font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; color:var(--national-finance); margin-bottom:3px; }
 .inspector .historical .snip { font-family:var(--display); font-style:italic; font-size:10px; line-height:1.45; }
-.inspector .historical .expand { font-family:var(--mono); font-size:8.5px; letter-spacing:.18em; opacity:.7; margin-top:3px; cursor:pointer; }
+.inspector .historical .expand { font-family:var(--mono); font-size:8.5px; letter-spacing:.18em; color:var(--ink-muted); opacity:1; margin-top:3px; cursor:pointer; background:transparent; border:0; padding:2px 0; text-transform:none; text-align:left; }
+.inspector .historical .expand:hover { background:transparent; color:var(--ink); text-decoration:underline; }
 
 .card-drawer .drawer-card { padding:10px 12px; background:var(--parchment-2); border:1.5px solid var(--national-finance); position:relative; }
 .card-drawer .drawer-card .band { background: var(--national-finance); color:#fff; padding:4px 8px; font-family:var(--ui); font-size:9px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; margin:-10px -12px 8px; display:flex; justify-content:space-between; }
@@ -254,18 +256,18 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 .endgame table th { background:var(--ink); color:var(--parchment); font-family:var(--ui); font-size:9px; letter-spacing:.14em; text-transform:uppercase; }
 .endgame table td.n { font-family:var(--mono); font-size:10px; text-align:right; }
 .endgame .narration { margin-top:14px; padding:10px 14px; border-left:2px solid var(--ink); background:var(--parchment-2); }
-.endgame .narration h4 { font-family:var(--display); font-weight:400; font-style:italic; font-size:14px; margin:0 0 4px; }
+.endgame .narration h3, .endgame .narration h4 { font-family:var(--display); font-weight:400; font-style:italic; font-size:14px; margin:0 0 4px; }
 .endgame .narration p { font-family:var(--body); font-size:11px; line-height:1.55; }
 .endgame .systems { margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .endgame .systems .box { border:1px solid var(--rule-soft); padding:8px 10px; background:rgba(26,22,18,0.025); }
-.endgame .systems .box h4 { font-family:var(--display); font-size:13px; margin:0 0 4px; }
+.endgame .systems .box h3, .endgame .systems .box h4 { font-family:var(--display); font-size:13px; margin:0 0 4px; }
 .endgame .systems .box p { font-family:var(--body); font-size:10px; line-height:1.4; }
 
 /* ===== UTILITY ============================================== */
 .placeholder { display:inline-block; padding:1px 6px; font-family:var(--ui); font-size:8px; letter-spacing:.18em; text-transform:uppercase; background:var(--parchment-2); border:1px dashed var(--ink); color:var(--ink); font-weight:700; }
 .placeholder.inline { vertical-align:middle; }
 .hidden { display:none !important; }
-.muted { opacity:.65; }
+.muted { color:var(--ink-muted); opacity:1; }
 
 @media print { body { background:#fff; } }
 </style>
@@ -281,7 +283,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
   <header class="topbar">
     <div class="brand">
       <div class="eyebrow">Sovereign · Solo / Digital · Phase 2</div>
-      <div class="title">Static Clickable Prototype <span class="placeholder">demo state · Lap 3</span></div>
+      <h1 class="title">Static Clickable Prototype <span class="placeholder">demo state · Lap 3</span></h1>
       <div class="sub">Click-through screen flow. No state machine. No game logic.</div>
     </div>
     <div class="controls">
@@ -463,17 +465,17 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
 
     <div class="systems">
       <div class="box">
-        <h4>Economic system you built</h4>
+        <h3>Economic system you built</h3>
         <p>You backed three Acts of Congress (Funding, Assumption, Bank Charter), assembled the State Debt and Revolutionary Debt sets early, and added a route corridor. Public Credit closed at 9; Industrial Capacity never moved past 2.</p>
       </div>
       <div class="box">
-        <h4>Strongest holding · weakest system</h4>
+        <h3>Strongest holding · weakest system</h3>
         <p><strong>Strongest:</strong> Massachusetts Debt (Tier I + Assumption permanent ×2) returned ~ 84 TN over 6 laps. <strong>Weakest:</strong> Industrial Capacity — never funded, no end-game bonus.</p>
       </div>
     </div>
 
     <div class="narration">
-      <h4>Your Republic, after lap 7</h4>
+      <h3>Your Republic, after lap 7</h3>
       <p>By the close of lap 7 you have funded the war debts, charted the Bank, and laid one rider relay between Boston and Philadelphia. The Treasury's balance sheet is solvent; Public Credit reads 9 of 12. You did not build the manufactories Hamilton wanted — Glassworks and Textile Works went to no one this game — and Industrial Capacity stayed cold. The republic you built is a creditor's republic: foreign lenders extend credit at par, merchants quote on the Philadelphia Exchange, and the Bank discounts merchant bills. What you did not build was the industrial base. Whether that constitutes a Hamiltonian victory or a Jeffersonian one is the historical question — and the score says you split the difference.</p>
     </div>
 
@@ -685,7 +687,17 @@ function renderBoard() {
           <div class="nm">${space.name}</div>
           <div class="tokens"></div>
         `;
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('tabindex', '0');
+        cell.setAttribute('aria-label', `${space.name} (space ${space.num})`);
         cell.addEventListener('click', () => focusSpace(space.num));
+        cell.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            focusSpace(space.num);
+          }
+        });
         grid.appendChild(cell);
       }
     }
@@ -821,7 +833,7 @@ function renderInspector() {
         <tr><td>Tier III</td><td>× 30</td><td class="val">$300</td></tr>
       </tbody>
     </table>
-    <p style="font-family:var(--mono);font-size:9px;margin-top:4px;opacity:.75">Cost: $140 · Upgrade: $75 · Mortgage: $70 · <span class="placeholder">demo</span></p>
+    <p style="font-family:var(--mono);font-size:9px;margin-top:4px;color:var(--ink-muted)">Cost: $140 · Upgrade: $75 · Mortgage: $70 · <span class="placeholder">demo</span></p>
     <div class="actions">
       <button class="primary" onclick="buyCustomsHouse()">Buy $140</button>
       <button onclick="declineAndAuction()">Decline → Auction</button>
@@ -829,7 +841,7 @@ function renderInspector() {
     <div class="historical">
       <div class="lbl">Historical · Revenue System</div>
       <div class="snip">Tidewater customs houses funded the federal government's first dependable revenue stream. Duties on imports — wine, cloth, sugar, manufactured goods — passed through 75 collectors at the principal ports, generating roughly $4 million a year by 1795.</div>
-      <div class="expand" onclick="alert('Expand → 160 words on Hamilton\\'s Tariff of 1789 · placeholder for Phase 3')">▸ Expand (160 words) — placeholder</div>
+      <button type="button" class="expand" onclick="alert('Expand → 160 words on Hamilton\\'s Tariff of 1789 · placeholder for Phase 3')">▸ Expand (160 words) — placeholder</button>
     </div>
   `;
 }
