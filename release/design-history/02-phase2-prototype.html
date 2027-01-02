@@ -417,7 +417,7 @@ button[disabled] { opacity:.4; cursor:not-allowed; }
     <!-- ===== LEDGER ===== -->
     <section class="ledger-pane">
       <div class="ledger" id="ledger">
-        <div class="head"><span>Turn Log / Ledger <span class="surface-id" style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;opacity:.7;margin-left:6px;text-transform:none;letter-spacing:.18em">G</span></span><span id="ledgerCount">— entries</span></div>
+        <div class="head"><span>Turn Log / Ledger <span class="surface-id" style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-muted);opacity:1;margin-left:6px;text-transform:none;letter-spacing:.18em">G</span></span><span id="ledgerCount">— entries</span></div>
         <div id="ledgerRows"></div>
       </div>
     </section>
@@ -923,7 +923,7 @@ function renderLedger() {
   const root = document.getElementById('ledgerRows');
   root.innerHTML = '';
   if (state.ledger.length === 0) {
-    root.innerHTML = `<div style="font-family:var(--display);font-style:italic;font-size:11px;opacity:.6;padding:10px 4px">No entries yet. Each step adds entries with a human-readable reason line.</div>`;
+    root.innerHTML = `<div style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted);opacity:1;padding:10px 4px">No entries yet. Each step adds entries with a human-readable reason line.</div>`;
   } else {
     state.ledger.slice().reverse().forEach((row, i) => {
       const r = el('div', 'row ' + (row.cls || ''));

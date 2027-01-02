@@ -325,6 +325,12 @@ describe('Wave GG7 Hardening — DOM XSS, incremental ledger, balance report per
     assert.match(soloHtml, /body\.dark-mode\s+\.board-cell\.tax\s*\{\s*background\s*:\s*#[0-9a-fA-F]{6}/, 'dark-mode tax cell must use opaque hex background');
     assert.doesNotMatch(soloHtml, /body\.decision-active\s+\.ledger-pane\s*\{\s*opacity\s*:\s*0?\.[0-8]/, 'ledger-pane must not lower opacity during decisions');
     assert.doesNotMatch(soloHtml, /body:not\(\.ledger-expanded\)\s+\.ledger\s*\{\s*opacity\s*:\s*0?\.[0-9]/, 'collapsed ledger must not stack reduced opacity');
+    assert.doesNotMatch(soloHtml, /\.treasury\s+\.tier-badge\.muted\s*\{[^}]*opacity\s*:\s*0?\.[0-8]/, 'muted tier-badge must use --ink-muted at full opacity');
+    assert.doesNotMatch(soloHtml, /\.event-toast\s+\.toast-dismiss\s*\{[^}]*opacity\s*:\s*0?\.[0-8]/, 'toast dismiss button must not lower opacity below 1');
+    assert.doesNotMatch(soloHtml, /opacity:\.5">no expand<\/span>/, 'narration no-expand label must use --ink-muted at full opacity');
+
+    const protoHtml = readFileSync(resolve(ROOT, 'release/design-history/02-phase2-prototype.html'), 'utf8');
+    assert.doesNotMatch(protoHtml, /opacity:\.6;padding:10px 4px">No entries yet/, 'prototype empty-ledger hint must use --ink-muted at full opacity');
 
     const printAudit = readFileSync(resolve(ROOT, 'release/board-game/sovereign-print-audit.html'), 'utf8');
     assert.doesNotMatch(printAudit, /color\s*:\s*var\(--rule\)/, 'sovereign-print-audit must not use translucent --rule for text');
