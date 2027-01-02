@@ -5602,8 +5602,16 @@ const CIRCUIT_VICTORY = (function() {
   return def;
 })();
 let REPLAY = null;
+let _LIVE_CARD_TIMER = null;
+function clearLiveCardTimer() {
+  if (_LIVE_CARD_TIMER !== null) {
+    clearTimeout(_LIVE_CARD_TIMER);
+    _LIVE_CARD_TIMER = null;
+  }
+}
 
 function dispatch(action) {
+  clearLiveCardTimer();
   const entry = {
     playerIdx: STATE.activePlayerIndex,
     action: action.type,
@@ -5620,6 +5628,39 @@ function dispatch(action) {
   if (STATE.pendingDefault) queueMicrotask(() => dispatch({ type:'TRIGGER_DEFAULT' }));
   else if (STATE.pendingRebellion) queueMicrotask(() => dispatch({ type:'TRIGGER_REBELLION' }));
   else if (STATE.pendingCreditCrisis) queueMicrotask(() => dispatch({ type:'TRIGGER_CREDIT_CRISIS' }));
+  else if (STATE.phase === 'hand-full-choice' && STATE.pendingHandFull && STATE.players[STATE.activePlayerIndex].profile !== 'human') {
+    const pIdx = STATE.activePlayerIndex;
+    _LIVE_CARD_TIMER = setTimeout(() => {
+      _LIVE_CARD_TIMER = null;
+      const cur = STATE.pendingHandFull;
+      if (!cur || STATE.activePlayerIndex !== pIdx) return;
+      const newPri = handCardPriority(STATE, pIdx, cur.deck, cur.newCardId);
+      const handPris = STATE.players[pIdx].hand.map((h, i) => ({ i, pri: handCardPriority(STATE, pIdx, h.deck, h.cardId) }));
+      const minPri = handPris.reduce((m, x) => x.pri < m.pri ? x : m, handPris[0]);
+      if (newPri > minPri.pri) {
+        dispatch({ type:'HAND_FULL_CHOICE', mode:'discard-held', heldIdx: minPri.i });
+      } else {
+        dispatch({ type:'HAND_FULL_CHOICE', mode:'discard-new' });
+      }
+    }, 350);
+  }
+  else if (STATE.phase === 'card-choice' && STATE.pendingCard && STATE.pendingCard.playerIndex !== 0) {
+    const choiceIdx = typeof STATE.pendingCard.autoChoiceIdx === 'number' ? STATE.pendingCard.autoChoiceIdx : 1;
+    _LIVE_CARD_TIMER = setTimeout(() => {
+      _LIVE_CARD_TIMER = null;
+      if (STATE.phase === 'card-choice' && STATE.pendingCard && STATE.pendingCard.playerIndex !== 0) {
+        dispatch({ type:'RESOLVE_CARD_CHOICE', choiceIndex: choiceIdx });
+      }
+    }, 250);
+  }
+  else if (STATE.phase === 'card-resolve' && STATE.pendingCard && STATE.pendingCard.playerIndex !== 0) {
+    _LIVE_CARD_TIMER = setTimeout(() => {
+      _LIVE_CARD_TIMER = null;
+      if (STATE.phase === 'card-resolve' && STATE.pendingCard && STATE.pendingCard.playerIndex !== 0) {
+        dispatch({ type:'RESOLVE_CARD' });
+      }
+    }, 250);
+  }
   else if (STATE.phase === 'act-vote' && STATE.acts.current) {
     const nextOpp = findNextUnvotedOpponent();
     /* v1.5 juice (C): the opponent dwell is SPEED-scaled — the flat 1500ms wall
@@ -6296,41 +6337,21 @@ function reduce(s, action) {
           /* No phase change — the card is filed away; player keeps playing their turn */
           return finishLanding(s);
         }
-        /* Hand full — surface a forced play-or-discard decision */
+        /* Hand full — surface a forced play-or-discard decision.
+           Opponent auto-resolution timer is scheduled by live dispatch() rather
+           than inside reduce() so batch/replay/save-load never leak timers (79910939). */
         s.pendingHandFull = { deck: deckKey, newCardId: cardId };
         s.phase = 'hand-full-choice';
-        if (pIdx !== 0) {
-          /* Opponent: deterministic profile heuristic — keep the newer card if
-             its handPriority is higher, else discard newer. */
-          setTimeout(() => {
-            const cur = STATE.pendingHandFull;
-            if (!cur || STATE.activePlayerIndex !== pIdx) return;
-            const newPri = handCardPriority(STATE, pIdx, cur.deck, cur.newCardId);
-            const handPris = STATE.players[pIdx].hand.map((h, i) => ({ i, pri: handCardPriority(STATE, pIdx, h.deck, h.cardId) }));
-            const minPri = handPris.reduce((m, x) => x.pri < m.pri ? x : m, handPris[0]);
-            if (newPri > minPri.pri) {
-              /* swap: discard min-priority held, hold the new */
-              dispatch({ type:'HAND_FULL_CHOICE', mode:'discard-held', heldIdx: minPri.i });
-            } else {
-              /* discard the new draw */
-              dispatch({ type:'HAND_FULL_CHOICE', mode:'discard-new' });
-            }
-          }, 350);
-        }
         return s;
       }
 
       s.pendingCard = { deck: deckKey, cardId, hasChoices: !!card.choices, playerIndex: pIdx };
       s.phase = card.choices ? 'card-choice' : 'card-resolve';
-      if (pIdx !== 0) {
-        if (card.choices) {
-          const profile = PROFILES[s.players[pIdx].profile];
-          const choice = profile.decideCardChoice ? profile.decideCardChoice(s, pIdx, card) : { idx: 1, reason:'default' };
-          s = logRow(s, { actor: s.players[pIdx].name, event:'CARD CHOICE', detail:'Choosing "' + card.choices[choice.idx].label + '" · ' + choice.reason, cls:'card' });
-          setTimeout(() => dispatch({ type:'RESOLVE_CARD_CHOICE', choiceIndex: choice.idx }), 250);
-        } else {
-          setTimeout(() => dispatch({ type:'RESOLVE_CARD' }), 250);
-        }
+      if (pIdx !== 0 && card.choices) {
+        const profile = PROFILES[s.players[pIdx].profile];
+        const choice = profile.decideCardChoice ? profile.decideCardChoice(s, pIdx, card) : { idx: 1, reason:'default' };
+        s.pendingCard.autoChoiceIdx = choice.idx;
+        s = logRow(s, { actor: s.players[pIdx].name, event:'CARD CHOICE', detail:'Choosing "' + card.choices[choice.idx].label + '" · ' + choice.reason, cls:'card' });
       }
       return s;
     }
@@ -10019,7 +10040,18 @@ function openReplay() {
     }
   }
   frames.push(cloneFrame(s, log.length - 1));
-  REPLAY = { seed, frames, index: frames.length - 1, playing: false, timer: null, integrityOk };
+  REPLAY = {
+    seed,
+    frames,
+    fullLedger: s.ledger.slice(),
+    index: frames.length - 1,
+    playing: false,
+    timer: null,
+    integrityOk,
+    _boardDom: null,
+    _scrubberDom: null,
+    _renderedLedgerLen: -1,
+  };
   /* Verify against live STATE */
   if (snapshotHash(s) !== snapshotHash(STATE)) REPLAY.integrityOk = false;
   document.getElementById('replayOverlay').classList.remove('hidden');
@@ -10042,63 +10074,203 @@ function cloneFrame(s, srcLogIdx) {
       assets: p.ownedAssets.map(a => ({ spaceNum: a.spaceNum, tier: a.tier })),
     })),
     actsPassed: s.acts.passed.map(a => a.actId),
-    ledger: s.ledger.slice(),
+    ledgerLen: s.ledger.length,
   };
 }
 
-function renderReplayBoard(frame) {
+function ensureReplayBoardDom() {
+  if (REPLAY && REPLAY._boardDom) return REPLAY._boardDom;
   const grid = document.getElementById('replayBoardGrid');
   grid.innerHTML = '';
+  const cellByNum = new Map();
+  const spaceByCoord = new Map();
+  for (let i = 0; i < SPACES.length; i++) {
+    const sp = SPACES[i];
+    const [sr, sc] = spaceCoord(sp.num);
+    spaceByCoord.set(sr + ',' + sc, sp);
+  }
   for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) {
     if (r === 0 || r === 10 || c === 0 || c === 10) {
-      const space = SPACES.find(sp => { const [sr, sc] = spaceCoord(sp.num); return sr === r && sc === c; });
-      if (!space) { const e = el('div', 'board-cell empty'); e.style.gridColumn = (c+1); e.style.gridRow = (r+1); grid.appendChild(e); continue; }
+      const space = spaceByCoord.get(r + ',' + c);
+      if (!space) {
+        const e = el('div', 'board-cell empty');
+        e.style.gridColumn = (c + 1);
+        e.style.gridRow = (r + 1);
+        grid.appendChild(e);
+        continue;
+      }
       const isCorner = space.kind.startsWith('corner');
       const cls = 'board-cell ' + (isCorner ? 'corner' : space.kind);
       const cell = el('div', cls);
-      cell.style.gridColumn = (c+1); cell.style.gridRow = (r+1);
-      cell.innerHTML = '<div class="band"></div><div class="num">' + String(space.num).padStart(2,'0') + '</div><div class="nm">' + space.name + '</div><div class="tokens"></div>';
-      /* Apply ownership */
-      frame.players.forEach((pl, idx) => {
-        const owned = pl.assets.find(a => a.spaceNum === space.num);
-        if (owned) {
-          cell.classList.add('owned-p' + idx);
-          const dot = el('div', 'owner-dot'); cell.appendChild(dot);
-          if (owned.tier > 0) cell.appendChild(el('div', 'tier', 'I'.repeat(owned.tier)));
-        }
-      });
+      cell.style.gridColumn = (c + 1);
+      cell.style.gridRow = (r + 1);
+      cell.innerHTML = '<div class="band"></div><div class="num">' + String(space.num).padStart(2, '0') + '</div><div class="nm">' + space.name + '</div><div class="tokens"></div>';
+      const tokensEl = cell.querySelector('.tokens');
       grid.appendChild(cell);
+      cellByNum.set(space.num, { cell, tokensEl, ownerIdx: -1, tier: 0, dotEl: null, tierEl: null });
     }
   }
-  /* Tokens */
-  frame.players.forEach((pl, idx) => {
-    const cell = grid.querySelector('.board-cell[class*="sys-"]:nth-child(0)');
-    const all = grid.querySelectorAll('.board-cell');
-    all.forEach(el2 => {
-      /* nothing */
-    });
-  });
-  /* Place player tokens by re-querying via num */
-  frame.players.forEach((pl, idx) => {
-    const cells = grid.querySelectorAll('.board-cell');
-    for (const cell of cells) {
-      const num = cell.querySelector('.num');
-      if (num && parseInt(num.textContent, 10) === pl.position) {
-        const tw = cell.querySelector('.tokens');
-        if (tw) tw.appendChild(el('div', 'tok p' + idx));
-        break;
-      }
-    }
-  });
   const center = el('div', 'board-center');
-  center.style.gridColumn = '2 / span 9'; center.style.gridRow = '2 / span 9';
+  center.style.gridColumn = '2 / span 9';
+  center.style.gridRow = '2 / span 9';
   center.innerHTML = '<div class="bc-eyebrow">Replay</div><div class="bc-title">Founding Credit</div>' +
-    '<div class="bc-sub">Lap ' + frame.lap + ' · Turn ' + frame.turn + '</div>' +
-    '<div class="bc-tracks"><span class="t credit">Credit<span class="v">' + frame.credit + '</span></span>' +
-    '<span class="t resist">Resist<span class="v">' + frame.resistance + '</span></span>' +
-    '<span class="t indust">Indust<span class="v">' + frame.capacity + '</span></span></div>' +
-    '<div class="bc-acts">' + (frame.actsPassed.length === 0 ? 'No Acts yet' : 'Acts: ' + frame.actsPassed.map(id => ACTS.find(a => a.id === id).roman).join(' · ')) + '</div>';
+    '<div class="bc-sub"></div>' +
+    '<div class="bc-tracks"><span class="t credit">Credit<span class="v"></span></span>' +
+    '<span class="t resist">Resist<span class="v"></span></span>' +
+    '<span class="t indust">Indust<span class="v"></span></span></div>' +
+    '<div class="bc-acts"></div>';
   grid.appendChild(center);
+  const dom = {
+    cellByNum,
+    tokenSlots: [],
+    subEl: center.querySelector('.bc-sub'),
+    creditEl: center.querySelector('.t.credit .v'),
+    resistEl: center.querySelector('.t.resist .v'),
+    industEl: center.querySelector('.t.indust .v'),
+    actsEl: center.querySelector('.bc-acts'),
+  };
+  if (REPLAY) REPLAY._boardDom = dom;
+  return dom;
+}
+
+function renderReplayBoard(frame) {
+  const dom = ensureReplayBoardDom();
+  /* Build quick lookup of owned spaces for this frame */
+  const ownedNow = new Map();
+  for (let idx = 0; idx < frame.players.length; idx++) {
+    const assets = frame.players[idx].assets;
+    for (let j = 0; j < assets.length; j++) {
+      ownedNow.set(assets[j].spaceNum, { idx, tier: assets[j].tier });
+    }
+  }
+  for (const [num, entry] of dom.cellByNum) {
+    const next = ownedNow.get(num);
+    const nextOwner = next ? next.idx : -1;
+    const nextTier = next ? next.tier : 0;
+    if (entry.ownerIdx !== nextOwner) {
+      if (entry.ownerIdx >= 0) entry.cell.classList.remove('owned-p' + entry.ownerIdx);
+      if (nextOwner >= 0) {
+        entry.cell.classList.add('owned-p' + nextOwner);
+        if (!entry.dotEl) { entry.dotEl = el('div', 'owner-dot'); entry.cell.appendChild(entry.dotEl); }
+      } else if (entry.dotEl) {
+        entry.dotEl.remove(); entry.dotEl = null;
+      }
+      entry.ownerIdx = nextOwner;
+    }
+    if (entry.tier !== nextTier) {
+      if (nextTier > 0) {
+        if (!entry.tierEl) { entry.tierEl = el('div', 'tier'); entry.cell.appendChild(entry.tierEl); }
+        entry.tierEl.textContent = 'I'.repeat(nextTier);
+      } else if (entry.tierEl) {
+        entry.tierEl.remove(); entry.tierEl = null;
+      }
+      entry.tier = nextTier;
+    }
+  }
+  /* Move player tokens cleanly without full DOM rebuild */
+  for (let i = 0; i < dom.tokenSlots.length; i++) {
+    const slot = dom.tokenSlots[i];
+    if (slot) slot.textContent = '';
+  }
+  dom.tokenSlots.length = 0;
+  for (let idx = 0; idx < frame.players.length; idx++) {
+    const entry = dom.cellByNum.get(frame.players[idx].position);
+    if (entry && entry.tokensEl) {
+      entry.tokensEl.appendChild(el('div', 'tok p' + idx));
+      dom.tokenSlots.push(entry.tokensEl);
+    }
+  }
+  dom.subEl.textContent = 'Lap ' + frame.lap + ' · Turn ' + frame.turn;
+  dom.creditEl.textContent = String(frame.credit);
+  dom.resistEl.textContent = String(frame.resistance);
+  dom.industEl.textContent = String(frame.capacity);
+  dom.actsEl.textContent = frame.actsPassed.length === 0
+    ? 'No Acts yet'
+    : 'Acts: ' + frame.actsPassed.map(id => ACTS.find(a => a.id === id).roman).join(' · ');
+}
+
+function makeReplayLedgerRow(row) {
+  const div = document.createElement('div');
+  div.className = 'row';
+  const stamp = document.createElement('span');
+  stamp.className = 'stamp';
+  stamp.textContent = 'L' + row.lap + '·T' + row.turn;
+  const actor = document.createElement('span');
+  actor.className = 'actor';
+  actor.textContent = row.actor + ' · ' + row.event;
+  const detail = document.createElement('span');
+  detail.textContent = row.detail;
+  div.append(stamp, actor, detail);
+  return div;
+}
+
+function ensureReplayScrubberDom() {
+  if (REPLAY._scrubberDom) return REPLAY._scrubberDom;
+  const ticksEl = document.getElementById('scrubberTicks');
+  ticksEl.innerHTML = '';
+  const total = REPLAY.frames.length;
+  const ticks = [];
+  const jumpTo = (targetIdx) => {
+    if (!REPLAY) return;
+    REPLAY.index = Math.max(0, Math.min(total - 1, targetIdx));
+    if (REPLAY.timer) { clearInterval(REPLAY.timer); REPLAY.timer = null; REPLAY.playing = false; updateReplayPlayBtn(); }
+    renderReplay();
+  };
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < total; i++) {
+    const tk = document.createElement('button');
+    tk.type = 'button';
+    tk.className = 'tick';
+    const f = REPLAY.frames[i];
+    if (i === 0 || (i > 0 && REPLAY.frames[i - 1].lap !== f.lap)) { tk.classList.add('lap-start'); tk.dataset.lap = 'L' + f.lap; }
+    tk.style.left = (i / total * 100) + '%';
+    tk.style.width = (100 / total) + '%';
+    tk.dataset.idx = String(i);
+    tk.title = 'Round ' + f.lap + ' · Turn ' + f.turn;
+    tk.setAttribute('aria-label', 'Round ' + f.lap + ', Turn ' + f.turn + ' (frame ' + (i + 1) + ' of ' + total + ')');
+    tk.setAttribute('tabindex', '-1');
+    frag.appendChild(tk);
+    ticks.push(tk);
+  }
+  const marker = document.createElement('div');
+  marker.className = 'marker';
+  marker.id = 'scrubMarker';
+  frag.appendChild(marker);
+  ticksEl.appendChild(frag);
+  if (!ticksEl._replayDelegated) {
+    ticksEl._replayDelegated = true;
+    ticksEl.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest && e.target.closest('button.tick');
+      if (!btn || !REPLAY) return;
+      e.stopPropagation();
+      const idx = parseInt(btn.dataset.idx, 10);
+      if (Number.isFinite(idx)) {
+        const len = REPLAY.frames.length;
+        REPLAY.index = Math.max(0, Math.min(len - 1, idx));
+        if (REPLAY.timer) { clearInterval(REPLAY.timer); REPLAY.timer = null; REPLAY.playing = false; updateReplayPlayBtn(); }
+        renderReplay();
+      }
+    });
+    ticksEl.addEventListener('keydown', (e) => {
+      const btn = e.target && e.target.closest && e.target.closest('button.tick');
+      if (!btn || !REPLAY) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      const len = REPLAY.frames.length;
+      let target = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') target = idx + 1;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') target = idx - 1;
+      else if (e.key === 'Home') target = 0;
+      else if (e.key === 'End') target = len - 1;
+      if (target !== null) {
+        e.preventDefault();
+        REPLAY.index = Math.max(0, Math.min(len - 1, target));
+        if (REPLAY.timer) { clearInterval(REPLAY.timer); REPLAY.timer = null; REPLAY.playing = false; updateReplayPlayBtn(); }
+        renderReplay();
+      }
+    });
+  }
+  REPLAY._scrubberDom = { ticksEl, ticks, marker, activeIdx: -1, total };
+  return REPLAY._scrubberDom;
 }
 
 function renderReplay() {
@@ -10112,55 +10284,54 @@ function renderReplay() {
     const isActive = i === frame.activeIdx;
     return '<div class="m" style="' + (isActive ? 'border-color:var(--highlight);border-width:1.5px' : '') + '"><div class="lbl" style="color:var(--p' + i + ')">' + escHtml(pl.name) + '</div><div class="v cash">$' + pl.cash.toLocaleString('en-US') + '</div><div style="font-family:var(--mono);font-size:9px;color:var(--ink-muted);margin-top:2px">' + pl.assets.length + ' assets</div></div>';
   }).join('');
-  /* Ledger to date */
-  const ledger = frame.ledger;
+  /* Incremental ledger update (9578f898) — newest entries at top without full innerHTML rebuild */
   const ledRoot = document.getElementById('replayLedger');
-  ledRoot.innerHTML = ledger.slice().reverse().map((row, i) => {
-    const stamp = 'L' + row.lap + '·T' + row.turn;
-    return '<div class="row"><span class="stamp">' + escHtml(stamp) + '</span><span class="actor">' + escHtml(row.actor) + ' · ' + escHtml(row.event) + '</span><span>' + escHtml(row.detail) + '</span></div>';
-  }).join('') || '<em style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted)">(empty)</em>';
-  /* Scrubber */
-  const ticksEl = document.getElementById('scrubberTicks');
-  const hadTickFocus = ticksEl.contains(document.activeElement);
-  ticksEl.innerHTML = '<div class="marker" id="scrubMarker"></div>';
-  const total = REPLAY.frames.length;
-  for (let i = 0; i < total; i++) {
-    const tk = document.createElement('button');
-    tk.type = 'button';
-    tk.className = 'tick';
-    const f = REPLAY.frames[i];
-    if (i === 0 || (i > 0 && REPLAY.frames[i-1].lap !== f.lap)) { tk.classList.add('lap-start'); tk.dataset.lap = 'L' + f.lap; }
-    tk.style.left = (i / total * 100) + '%';
-    tk.style.width = (100 / total) + '%';
-    tk.dataset.idx = i;
-    const label = 'Round ' + f.lap + ', Turn ' + f.turn + ' (frame ' + (i + 1) + ' of ' + total + ')';
-    tk.title = 'Round ' + f.lap + ' · Turn ' + f.turn;
-    tk.setAttribute('aria-label', label);
-    tk.setAttribute('tabindex', i === REPLAY.index ? '0' : '-1');
-    if (i === REPLAY.index) tk.setAttribute('aria-current', 'step');
-    const jumpTo = (targetIdx) => {
-      REPLAY.index = Math.max(0, Math.min(total - 1, targetIdx));
-      if (REPLAY.timer) { clearInterval(REPLAY.timer); REPLAY.timer = null; REPLAY.playing = false; updateReplayPlayBtn(); }
-      renderReplay();
-    };
-    tk.addEventListener('click', (e) => { e.stopPropagation(); jumpTo(i); });
-    tk.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); jumpTo(i + 1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); jumpTo(i - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); jumpTo(0); }
-      else if (e.key === 'End') { e.preventDefault(); jumpTo(total - 1); }
-    });
-    ticksEl.appendChild(tk);
+  const fullLedger = REPLAY.fullLedger || [];
+  const targetLen = Math.min(frame.ledgerLen ?? 0, fullLedger.length);
+  const prevLen = REPLAY._renderedLedgerLen ?? -1;
+  if (targetLen === 0) {
+    if (prevLen !== 0) {
+      ledRoot.innerHTML = '<em style="font-family:var(--display);font-style:italic;font-size:11px;color:var(--ink-muted)">(empty)</em>';
+      REPLAY._renderedLedgerLen = 0;
+    }
+  } else if (prevLen <= 0) {
+    ledRoot.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (let i = targetLen - 1; i >= 0; i--) {
+      frag.appendChild(makeReplayLedgerRow(fullLedger[i]));
+    }
+    ledRoot.appendChild(frag);
+    REPLAY._renderedLedgerLen = targetLen;
+  } else if (targetLen > prevLen) {
+    const frag = document.createDocumentFragment();
+    for (let i = targetLen - 1; i >= prevLen; i--) {
+      frag.appendChild(makeReplayLedgerRow(fullLedger[i]));
+    }
+    ledRoot.insertBefore(frag, ledRoot.firstChild);
+    REPLAY._renderedLedgerLen = targetLen;
+  } else if (targetLen < prevLen) {
+    let removeCount = prevLen - targetLen;
+    while (removeCount-- > 0 && ledRoot.firstChild) {
+      ledRoot.removeChild(ledRoot.firstChild);
+    }
+    REPLAY._renderedLedgerLen = targetLen;
   }
-  if (hadTickFocus) {
-    const activeTick = ticksEl.querySelector('button.tick[tabindex="0"]');
-    if (activeTick) activeTick.focus();
+  /* Scrubber — reuse button nodes built once per replay session (9578f898) */
+  const scrub = ensureReplayScrubberDom();
+  const hadTickFocus = scrub.ticksEl.contains(document.activeElement);
+  if (scrub.activeIdx >= 0 && scrub.ticks[scrub.activeIdx]) {
+    scrub.ticks[scrub.activeIdx].setAttribute('tabindex', '-1');
+    scrub.ticks[scrub.activeIdx].removeAttribute('aria-current');
   }
-  const marker = document.createElement('div');
-  marker.className = 'marker';
-  marker.style.left = ((REPLAY.index + 0.5) / total * 100) + '%';
-  ticksEl.appendChild(marker);
-  document.getElementById('scrubMeta').textContent = 'L' + frame.lap + ' · Turn ' + frame.turn + ' · ' + (REPLAY.index + 1) + '/' + total;
+  const activeTick = scrub.ticks[REPLAY.index];
+  if (activeTick) {
+    activeTick.setAttribute('tabindex', '0');
+    activeTick.setAttribute('aria-current', 'step');
+    if (hadTickFocus && document.activeElement !== activeTick) activeTick.focus();
+  }
+  scrub.activeIdx = REPLAY.index;
+  scrub.marker.style.left = ((REPLAY.index + 0.5) / scrub.total * 100) + '%';
+  document.getElementById('scrubMeta').textContent = 'L' + frame.lap + ' · Turn ' + frame.turn + ' · ' + (REPLAY.index + 1) + '/' + scrub.total;
   const intEl = document.getElementById('replayIntegrity');
   intEl.textContent = REPLAY.integrityOk ? '✓ integrity' : '⚠ Replay integrity error';
   intEl.className = 'integrity ' + (REPLAY.integrityOk ? 'ok' : 'err');
@@ -10979,25 +11150,30 @@ async function runBatch() {
   document.getElementById('batchProgress').classList.remove('hidden');
   document.getElementById('batchProgressBar').classList.remove('hidden');
   document.getElementById('batchResults').classList.add('hidden');
+  clearLiveCardTimer();
   BATCH = { cancel: false, games: [], triplet, seeds };
   BATCH_GUARD = true;
-  for (let i = 0; i < seeds.length; i++) {
-    if (BATCH.cancel) break;
-    const seed = seeds[i];
-    document.getElementById('batchProgressLabel').textContent = 'Game ' + (i + 1) + ' of ' + seeds.length + ' · seed ' + seed;
-    document.getElementById('batchProgressPct').textContent = Math.round(100 * i / seeds.length) + ' %';
-    document.getElementById('batchProgressFill').style.width = (100 * i / seeds.length) + '%';
-    await new Promise(r => setTimeout(r, 0));
-    const result = runBatchGame(seed, triplet);
-    BATCH.games.push(result);
+  try {
+    for (let i = 0; i < seeds.length; i++) {
+      if (BATCH.cancel) break;
+      const seed = seeds[i];
+      document.getElementById('batchProgressLabel').textContent = 'Game ' + (i + 1) + ' of ' + seeds.length + ' · seed ' + seed;
+      document.getElementById('batchProgressPct').textContent = Math.round(100 * i / seeds.length) + ' %';
+      document.getElementById('batchProgressFill').style.width = (100 * i / seeds.length) + '%';
+      await new Promise(r => setTimeout(r, 0));
+      const result = runBatchGame(seed, triplet);
+      BATCH.games.push(result);
+    }
+  } finally {
+    /* reduce() no longer schedules opponent timers (79910939), so live dispatch
+       resumes immediately with zero post-batch lockout delay. */
+    BATCH_GUARD = false;
   }
   document.getElementById('batchProgressLabel').textContent = BATCH.cancel ? 'Cancelled' : ('Done · ' + BATCH.games.length + ' games');
   document.getElementById('batchProgressPct').textContent = '100 %';
   document.getElementById('batchProgressFill').style.width = '100%';
   document.getElementById('batchRun').disabled = false;
   document.getElementById('batchCancel').disabled = true;
-  /* Leave guard up briefly to absorb any reducer-queued setTimeouts that fire after the loop */
-  setTimeout(() => { BATCH_GUARD = false; }, 800);
   if (BATCH.games.length > 0) renderBatchResults();
 }
 

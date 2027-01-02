@@ -439,4 +439,73 @@ describe('Wave GG7 Hardening — DOM XSS, incremental ledger, balance report per
     // 50 after 1st upgrade + 150 counted for both 1st and 2nd upgrade = 350
     assert.equal(report.upgradeROI[0].postRent, 350);
   });
+
+  it('[9578f898, 79910939] replay reuses DOM without duplicating ledger and reduce schedules zero timers', { skip: NODE_MAJOR < 20 }, async () => {
+    const { bootGame } = await import('./playability.harness.mjs');
+    const g = bootGame({ seed: 2026 });
+    const doc = g.w.document;
+
+    // 1. [79910939] Running a full batch game via runBatchGame schedules ZERO setTimeout timers
+    const timerCounts = g.S(`(() => {
+      let scheduled = 0;
+      const origSetTimeout = window.setTimeout;
+      window.setTimeout = function(fn, ms) { scheduled++; return origSetTimeout(fn, ms); };
+      try {
+        const r = runBatchGame(2026, ['treasury-finance', 'merchant-infrastructure', 'manufacturer-industry'], true);
+        return { scheduled, turns: r.state.turnIndex, logLen: r.decisionLog.length };
+      } finally {
+        window.setTimeout = origSetTimeout;
+      }
+    })()`);
+    assert.equal(timerCounts.scheduled, 0, 'reduce()/runBatchGame must schedule zero setTimeout timers');
+    assert.ok(timerCounts.turns > 0 && timerCounts.logLen > 0, 'batch game must run to completion');
+    assert.doesNotMatch(soloHtml, /setTimeout\(\(\)\s*=>\s*\{\s*BATCH_GUARD\s*=\s*false;\s*\},\s*800\)/, 'must not retain 800ms post-batch BATCH_GUARD lockout');
+
+    // 2. [9578f898] Replay stores ledgerLen (not duplicated ledger arrays) and reuses board + scrubber DOM across steps
+    const replayInfo = g.S(`(() => {
+      const r = runBatchGame(2026, ['treasury-finance', 'merchant-infrastructure', 'manufacturer-industry'], true);
+      STATE = r.state;
+      STATE.status = 'gameOver';
+      DECISION_LOG = r.decisionLog.slice();
+      openReplay();
+      const firstCell = document.querySelector('#replayBoardGrid .board-cell:not(.empty)');
+      const firstTick = document.querySelector('#scrubberTicks button.tick');
+      const frameCount = REPLAY.frames.length;
+      const hasDuplicatedLedger = REPLAY.frames.some(f => Array.isArray(f.ledger));
+      const allHaveLedgerLen = REPLAY.frames.every(f => typeof f.ledgerLen === 'number');
+      replayStep(-1);
+      const cellReusedBack = document.querySelector('#replayBoardGrid .board-cell:not(.empty)') === firstCell;
+      const tickReusedBack = document.querySelector('#scrubberTicks button.tick') === firstTick;
+      const ledLenBack = document.querySelectorAll('#replayLedger .row').length;
+      const expectedBack = REPLAY.frames[REPLAY.index].ledgerLen;
+      replayStep(1);
+      const cellReusedFwd = document.querySelector('#replayBoardGrid .board-cell:not(.empty)') === firstCell;
+      const tickReusedFwd = document.querySelector('#scrubberTicks button.tick') === firstTick;
+      const ledLenFwd = document.querySelectorAll('#replayLedger .row').length;
+      const expectedFwd = REPLAY.frames[REPLAY.index].ledgerLen;
+      closeReplay();
+      return {
+        frameCount,
+        hasDuplicatedLedger,
+        allHaveLedgerLen,
+        cellReusedBack,
+        tickReusedBack,
+        cellReusedFwd,
+        tickReusedFwd,
+        ledLenBack,
+        expectedBack,
+        ledLenFwd,
+        expectedFwd,
+      };
+    })()`);
+    assert.ok(replayInfo.frameCount >= 3, 'replay must capture multiple turn frames');
+    assert.equal(replayInfo.hasDuplicatedLedger, false, 'cloneFrame must not duplicate ledger arrays per frame');
+    assert.equal(replayInfo.allHaveLedgerLen, true, 'every replay frame must carry numeric ledgerLen');
+    assert.equal(replayInfo.cellReusedBack, true, 'replay board cell DOM must be reused when stepping back');
+    assert.equal(replayInfo.tickReusedBack, true, 'replay scrubber tick DOM must be reused when stepping back');
+    assert.equal(replayInfo.cellReusedFwd, true, 'replay board cell DOM must be reused when stepping forward');
+    assert.equal(replayInfo.tickReusedFwd, true, 'replay scrubber tick DOM must be reused when stepping forward');
+    assert.equal(replayInfo.ledLenBack, replayInfo.expectedBack, 'incremental replay ledger row count must match frame.ledgerLen on step back');
+    assert.equal(replayInfo.ledLenFwd, replayInfo.expectedFwd, 'incremental replay ledger row count must match frame.ledgerLen on step forward');
+  });
 });
